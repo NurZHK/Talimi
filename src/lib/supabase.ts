@@ -1,11 +1,20 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
+// Your Supabase project (fitopykcipqwohuuupcf)
+const FALLBACK_URL = 'https://fitopykcipqwohuuupcf.supabase.co'
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || FALLBACK_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
 
-// Helper types
+// createClient throws if URL is empty — always pass a valid URL
+// Auth will only work once VITE_SUPABASE_ANON_KEY is set (GitHub Secret or .env)
+export const supabase: SupabaseClient = createClient(
+  supabaseUrl,
+  supabaseAnonKey || 'public-anon-key-not-set'
+)
+
 export type Profile = {
   id: string
   username: string | null
