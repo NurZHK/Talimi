@@ -34,9 +34,9 @@
   <style>
     body { background: #0B1220; }
     .glass { background: rgba(21, 34, 56, 0.7); backdrop-filter: blur(12px); }
-    .streak-fire { filter: drop-shadow(0 0 8px #FBBF24); }
+    .streak-fire { filter: drop-shadow(0 0 10px #FBBF24); }
     .card-hover { transition: all 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.3); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.35); }
   </style>
 </head>
 <body class="text-white font-sans antialiased min-h-screen">
@@ -46,7 +46,7 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <!-- Logo -->
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-talimi-accent to-talimi-yellow flex items-center justify-center font-black text-talimi-dark text-xl shadow-lg">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-talimi-accent to-talimi-yellow flex items-center justify-center font-black text-talimi-dark text-xl shadow-lg shadow-blue-500/30">
           T
         </div>
         <span class="text-xl font-bold tracking-tight">Talimi</span>
@@ -92,7 +92,7 @@
           with American & European curricula support.
         </p>
         <div class="flex flex-wrap gap-4">
-          <button class="bg-talimi-yellow text-talimi-dark font-bold px-8 py-3.5 rounded-2xl text-lg hover:scale-105 transition shadow-lg shadow-yellow-500/20">
+          <button class="bg-talimi-yellow text-talimi-dark font-bold px-8 py-3.5 rounded-2xl text-lg hover:scale-105 transition shadow-lg shadow-yellow-500/25">
             Start free →
           </button>
           <button class="border border-white/20 px-8 py-3.5 rounded-2xl font-medium hover:bg-white/5 transition">
@@ -110,7 +110,7 @@
         <div class="flex items-center gap-5">
           <div class="relative">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-talimi-yellow flex items-center justify-center text-3xl streak-fire">
-              
+              🔥
             </div>
             <div class="absolute -bottom-1 -right-1 bg-talimi-dark text-talimi-yellow text-xs font-bold px-2 py-0.5 rounded-full border border-talimi-yellow">
               12
@@ -153,7 +153,7 @@
       <!-- Math -->
       <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
         <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
-          
+          📐
         </div>
         <h3 class="text-xl font-bold mb-2">Elementary Math</h3>
         <p class="text-talimi-muted text-sm mb-5">Numbers, fractions, geometry & problem solving aligned with both US and European standards.</p>
@@ -166,7 +166,7 @@
       <!-- Science -->
       <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
         <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
-          
+          🔬
         </div>
         <h3 class="text-xl font-bold mb-2">Science</h3>
         <p class="text-talimi-muted text-sm mb-5">Biology, physics basics, chemistry intro & scientific thinking for elementary & middle school.</p>
@@ -179,7 +179,7 @@
       <!-- ICT -->
       <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
         <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
-          
+          💻
         </div>
         <h3 class="text-xl font-bold mb-2">ICT</h3>
         <p class="text-talimi-muted text-sm mb-5">Digital literacy, coding basics, internet safety and computational thinking.</p>
@@ -210,11 +210,11 @@
         </div>
         <p class="text-sm leading-relaxed mb-4">
           Just finished the fractions unit! Finally understand mixed numbers. 
-          Streak is now 18 days 
+          Streak is now 18 days 🔥
         </p>
         <div class="flex items-center gap-4 text-sm text-talimi-muted">
-          <button class="hover:text-talimi-yellow transition">24</button>
-          <button class="hover:text-talimi-accent transition">7</button>
+          <button class="hover:text-talimi-yellow transition">❤️ 24</button>
+          <button class="hover:text-talimi-accent transition">💬 7</button>
         </div>
       </div>
 
@@ -231,8 +231,8 @@
           Who else is learning Python basics here? Looking for study buddies in Almaty!
         </p>
         <div class="flex items-center gap-4 text-sm text-talimi-muted">
-          <button class="hover:text-talimi-yellow transition">41</button>
-          <button class="hover:text-talimi-accent transition">12</button>
+          <button class="hover:text-talimi-yellow transition">❤️ 41</button>
+          <button class="hover:text-talimi-accent transition">💬 12</button>
         </div>
       </div>
 
@@ -249,8 +249,8 @@
           The photosynthesis lesson was so clear. My little brother finally gets it too!
         </p>
         <div class="flex items-center gap-4 text-sm text-talimi-muted">
-          <button class="hover:text-talimi-yellow transition">67</button>
-          <button class="hover:text-talimi-accent transition">9</button>
+          <button class="hover:text-talimi-yellow transition">❤️ 67</button>
+          <button class="hover:text-talimi-accent transition">💬 9</button>
         </div>
       </div>
 
@@ -269,17 +269,17 @@
     <h2 class="text-3xl font-bold mb-10 text-center">Why Talimi feels better</h2>
     <div class="grid md:grid-cols-3 gap-8">
       <div class="text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-yellow/20 flex items-center justify-center text-2xl mb-4"></div>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-yellow/20 flex items-center justify-center text-2xl mb-4">🔥</div>
         <h3 class="font-bold mb-2">Daily Streaks</h3>
         <p class="text-sm text-talimi-muted">Build real habits with beautiful streak tracking and gentle reminders.</p>
       </div>
       <div class="text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-accent/20 flex items-center justify-center text-2xl mb-4"></div>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-accent/20 flex items-center justify-center text-2xl mb-4">🌍</div>
         <h3 class="font-bold mb-2">4 Languages</h3>
         <p class="text-sm text-talimi-muted">Kazakh, Russian, English & Turkish — switch anytime.</p>
       </div>
       <div class="text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-4"></div>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-4">📚</div>
         <h3 class="font-bold mb-2">Curriculum Flexible</h3>
         <p class="text-sm text-talimi-muted">American & European systems supported from day one.</p>
       </div>
@@ -313,7 +313,7 @@
   </footer>
 
   <script>
-    // Simple language switcher demo
+    // Simple language switcher demo (ready for expansion)
     const translations = {
       en: {
         heroTitle: "Learn <span class='text-talimi-yellow'>Math, Science & ICT</span><br/>the smart way",
@@ -339,9 +339,8 @@
 
     document.getElementById('langSelect').addEventListener('change', (e) => {
       const lang = e.target.value;
-      // Demo: just show alert for now
       console.log('Language changed to:', lang);
-      // You can expand full i18n later
+      // Full i18n can be expanded here
     });
   </script>
 </body>
