@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-talimi-dark text-white font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-talimi-card/70 backdrop-blur-xl border border-white/5;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-250 ease-out;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-glow-blue;
+  }
+  
+  .btn-primary {
+    @apply bg-talimi-yellow text-talimi-dark font-semibold rounded-2xl px-6 py-3 
+           hover:bg-yellow-400 active:scale-95 transition-all shadow-lg shadow-yellow-500/20;
+  }
+  
+  .btn-secondary {
+    @apply border border-white/20 rounded-2xl px-6 py-3 font-medium 
+           hover:bg-white/5 active:scale-95 transition-all;
+  }
+}
