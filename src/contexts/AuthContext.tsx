@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import { Session, User } from '@supabase/supabase-js'
-import { supabase } from '../lib/supabase'
+import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
 type AuthContextType = {
   session: Session | null
   user: User | null
   loading: boolean
+  configured: boolean
   signInWithEmail: (email: string, password: string) => Promise<{ error: any }>
   signUpWithEmail: (email: string, password: string) => Promise<{ error: any }>
   signOut: () => Promise<void>
@@ -19,39 +20,70 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
+    let subscription: { unsubscribe: () => void } | null = null
 
-    // Listen for changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
+    const init = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession()
+        setSession(session)
+        setUser(session?.user ?? null)
 
-    return () => subscription.unsubscribe()
+        const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+          setSession(session)
+          setUser(session?.user ?? null)
+          setLoading(false)
+        })
+        subscription = data.subscription
+      } catch (e) {
+        console.warn('Supabase auth init failed (key may be missing):', e)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    init()
+
+    return () => {
+      subscription?.unsubscribe()
+    }
   }, [])
 
   const signInWithEmail = async (email: string, password: string) => {
+    if (!isSupabaseConfigured) {
+      return { error: { message: 'Supabase is not configured. Add VITE_SUPABASE_ANON_KEY.' } }
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     return { error }
   }
 
   const signUpWithEmail = async (email: string, password: string) => {
+    if (!isSupabaseConfigured) {
+      return { error: { message: 'Supabase is not configured. Add VITE_SUPABASE_ANON_KEY.' } }
+    }
     const { error } = await supabase.auth.signUp({ email, password })
     return { error }
   }
 
   const signOut = async () => {
-    await supabase.auth.signOut()
+    try {
+      await supabase.auth.signOut()
+    } catch {
+      // ignore
+    }
   }
 
   return (
-    <AuthContext.Provider value={{ session, user, loading, signInWithEmail, signUpWithEmail, signOut }}>
+    <AuthContext.Provider
+      value={{
+        session,
+        user,
+        loading,
+        configured: isSupabaseConfigured,
+        signInWithEmail,
+        signUpWithEmail,
+        signOut,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )
