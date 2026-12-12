@@ -1,16 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="kk" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0B1220" />
-    <title>Talimi — Learn smarter</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-talimi-dark text-white antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Talimi — Learn smarter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            talimi: {
+              dark: '#0B1220',
+              navy: '#0F1C2E',
+              blue: '#1E3A5F',
+              accent: '#3B82F6',
+              yellow: '#FBBF24',
+              card: '#152238',
+              muted: '#94A3B8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #0B1220; }
+    .glass { background: rgba(21,34,56,0.75); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+  <nav class="sticky top-0 z-50 glass border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-yellow-400 flex items-center justify-center font-black text-talimi-dark text-lg">T</div>
+        <span class="text-xl font-bold">Talimi</span>
+      </div>
+      <a href="#subjects" class="bg-talimi-yellow text-talimi-dark font-semibold px-4 py-2 rounded-xl text-sm">Start Learning</a>
+    </div>
+  </nav>
+
+  <section class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <div class="inline-flex items-center gap-2 bg-talimi-card border border-white/10 rounded-full px-4 py-1.5 text-sm mb-6">
+      <span class="w-2 h-2 rounded-full bg-talimi-yellow animate-pulse"></span>
+      <span class="text-talimi-muted">Beta · Kazakh first</span>
+    </div>
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+      Learn <span class="text-talimi-yellow">Math, Science & ICT</span><br/>the smart way
+    </h1>
+    <p class="text-lg text-talimi-muted mb-8 max-w-xl">
+      Duolingo-style learning for grades 1–4. Streaks, progress, and 4 languages.
+    </p>
+    <a href="#subjects" class="inline-block bg-talimi-yellow text-talimi-dark font-bold px-8 py-3.5 rounded-2xl text-lg shadow-lg shadow-yellow-500/20">Start free →</a>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 -mt-4 mb-16">
+    <div class="bg-talimi-card border border-white/10 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-yellow-400 flex items-center justify-center text-2xl font-bold text-talimi-dark">12</div>
+        <div>
+          <p class="text-sm text-talimi-muted">Current streak</p>
+          <p class="text-xl font-bold">12 days <span class="text-talimi-yellow">on fire</span></p>
+        </div>
+      </div>
+      <div class="text-sm text-talimi-muted">XP this week: <span class="text-talimi-accent font-bold text-lg">1,240</span></div>
+    </div>
+  </section>
+
+  <section id="subjects" class="max-w-6xl mx-auto px-4 mb-20">
+    <h2 class="text-2xl md:text-3xl font-bold mb-2">Choose your path</h2>
+    <p class="text-talimi-muted mb-8">Grades 1–4 · American & European aligned</p>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-xl font-bold mb-4">M</div>
+        <h3 class="text-lg font-bold mb-1">Mathematics</h3>
+        <p class="text-sm text-talimi-muted mb-4">Numbers, fractions, geometry for grades 1–4.</p>
+        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
+      </div>
+      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl font-bold mb-4">S</div>
+        <h3 class="text-lg font-bold mb-1">Science</h3>
+        <p class="text-sm text-talimi-muted mb-4">Living things, weather, body, ecosystems.</p>
+        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
+      </div>
+      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-xl font-bold mb-4">I</div>
+        <h3 class="text-lg font-bold mb-1">ICT</h3>
+        <p class="text-sm text-talimi-muted mb-4">Computers, safety, coding basics.</p>
+        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-4 mb-20">
+    <div class="bg-gradient-to-r from-talimi-blue to-talimi-navy border border-white/10 rounded-3xl p-8 md:p-10 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">Ready to start your streak?</h2>
+      <p class="text-talimi-muted mb-6">React app + Supabase auth is in the repo. Full app deploys via Vite when Pages is set to GitHub Actions.</p>
+      <a href="https://github.com/NurZHK/Talimi" class="inline-block bg-talimi-yellow text-talimi-dark font-bold px-8 py-3 rounded-2xl">View on GitHub</a>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 py-8 text-center text-sm text-talimi-muted">
+    Talimi © 2026 · <a href="https://github.com/NurZHK/Talimi" class="hover:text-white">GitHub</a>
+  </footer>
+</body>
 </html>
