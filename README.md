@@ -2,39 +2,92 @@
 
 **Learn smarter. Stay consistent. Grow together.**
 
-Talimi is a modern, Duolingo-inspired educational platform focused on elementary & high-school subjects, starting with **Kazakh** as the primary language and supporting **Russian, English, and Turkish**.
+Modern Duolingo-inspired educational platform for elementary school (Grades 1–4).  
+Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 
-### Vision
-- Beautiful dark theme with blue + yellow accents
-- Streak system to build daily habits
-- Community posts & social learning
-- American + European curriculum support
-- Subjects launch: **Elementary Math**, **Science**, **ICT**
+## Features (current)
 
-### Current Prototype
-This repository contains a high-fidelity **static prototype** (`index.html`).
+- Dark theme with blue + yellow accents
+- Custom SVG logo (no emojis)
+- Mobile-first responsive design
+- **Streak system**
+- **Subjects**: Mathematics, Science, ICT
+- Content structure for **Grades 1–4**
+- Real authentication with **Supabase**
+- React + TypeScript + Vite + Tailwind
 
-Just open `index.html` in your browser to explore:
-- Landing page
-- Language switcher (KK / RU / EN / TR)
-- Dashboard with streak
-- Subject cards
-- Community feed / posts
-- Lesson preview
+## Tech Stack
 
-### Tech Stack (Prototype)
-- Pure HTML + Tailwind CSS (CDN)
-- Vanilla JS for interactivity
-- Fully responsive + dark mode first
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Supabase (Auth)
+- Lucide React (icons)
 
-### Next Steps
-1. Convert to React / Next.js or Vue
-2. Add real authentication & progress backend
-3. Content creation (lessons, exercises)
-4. Mobile app (React Native / Flutter)
+## Getting Started
+
+### 1. Clone & install
+
+```bash
+git clone https://github.com/NurZHK/Talimi.git
+cd Talimi
+npm install
+```
+
+### 2. Supabase setup
+
+1. Create a free project at [supabase.com](https://supabase.com)
+2. Copy your Project URL and anon public key
+3. Create a `.env` file:
+
+```env
+VITE_SUPABASE_URL=https://xxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 3. Run locally
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+The output will be in `dist/`.  
+For GitHub Pages the `base` is already set to `/Talimi/`.
+
+## Project Structure
+
+```
+src/
+  components/     # Logo, Navbar...
+  contexts/       # AuthContext
+  data/           # Content for grades 1-4
+  lib/            # Supabase client
+  pages/          # Home, Dashboard, Subject, Auth
+```
+
+## Roadmap
+
+- [x] React conversion
+- [x] Supabase Auth
+- [x] Grades 1–4 content skeleton
+- [x] Mobile-first UI
+- [x] Custom logo & icons
+- [ ] Full lesson player / exercises
+- [ ] Progress saving to Supabase
+- [ ] Community posts backend
+- [ ] Full i18n
+- [ ] Leaderboards
 
 ---
 
-**Made with** by NurZHK + Grok
-
+Made by **NurZHK** + Grok  
 Star the repo if you like the direction!
