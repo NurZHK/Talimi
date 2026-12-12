@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talimi — Learn smarter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            talimi: {
+              dark: '#0B1220',
+              navy: '#0F1C2E',
+              blue: '#1E3A5F',
+              accent: '#3B82F6',
+              yellow: '#FBBF24',
+              gold: '#F59E0B',
+              card: '#152238',
+              muted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { background: #0B1220; }
+    .glass { background: rgba(21, 34, 56, 0.7); backdrop-filter: blur(12px); }
+    .streak-fire { filter: drop-shadow(0 0 8px #FBBF24); }
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.3); }
+  </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen">
+
+  <!-- NAV -->
+  <nav class="sticky top-0 z-50 glass border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-talimi-accent to-talimi-yellow flex items-center justify-center font-black text-talimi-dark text-xl shadow-lg">
+          T
+        </div>
+        <span class="text-xl font-bold tracking-tight">Talimi</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-talimi-muted">
+        <a href="#subjects" class="hover:text-white transition">Subjects</a>
+        <a href="#community" class="hover:text-white transition">Community</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Language switcher -->
+        <select id="langSelect" class="bg-talimi-card border border-white/10 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-talimi-accent">
+          <option value="kk">Қазақша</option>
+          <option value="ru">Русский</option>
+          <option value="en" selected>English</option>
+          <option value="tr">Türkçe</option>
+        </select>
+        <button class="bg-talimi-yellow text-talimi-dark font-semibold px-4 py-2 rounded-xl text-sm hover:bg-yellow-400 transition">
+          Start Learning
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-talimi-blue/20 to-transparent"></div>
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 relative">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-talimi-card border border-white/10 rounded-full px-4 py-1.5 text-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-talimi-yellow animate-pulse"></span>
+          <span class="text-talimi-muted">Now in Beta • Kazakh first</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+          Learn <span class="text-talimi-yellow">Math, Science & ICT</span><br/>
+          the smart way
+        </h1>
+        <p class="text-lg text-talimi-muted mb-8 leading-relaxed">
+          Talimi brings Duolingo-style gamification to school subjects. 
+          Build daily streaks, join the community, and master elementary & high-school topics 
+          with American & European curricula support.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button class="bg-talimi-yellow text-talimi-dark font-bold px-8 py-3.5 rounded-2xl text-lg hover:scale-105 transition shadow-lg shadow-yellow-500/20">
+            Start free →
+          </button>
+          <button class="border border-white/20 px-8 py-3.5 rounded-2xl font-medium hover:bg-white/5 transition">
+            Watch demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW / STREAK -->
+  <section class="max-w-6xl mx-auto px-4 -mt-8 mb-20">
+    <div class="bg-talimi-card border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div class="relative">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-talimi-yellow flex items-center justify-center text-3xl streak-fire">
+              
+            </div>
+            <div class="absolute -bottom-1 -right-1 bg-talimi-dark text-talimi-yellow text-xs font-bold px-2 py-0.5 rounded-full border border-talimi-yellow">
+              12
+            </div>
+          </div>
+          <div>
+            <p class="text-sm text-talimi-muted">Current streak</p>
+            <p class="text-2xl font-bold">12 days <span class="text-talimi-yellow">on fire!</span></p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 overflow-x-auto pb-2">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">M</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">T</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-yellow text-talimi-dark flex items-center justify-center text-sm font-bold">W</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">T</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">F</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">S</div>
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-talimi-navy flex items-center justify-center text-sm font-medium border border-white/5">S</div>
+        </div>
+
+        <div class="text-right">
+          <p class="text-sm text-talimi-muted">XP this week</p>
+          <p class="text-2xl font-bold text-talimi-accent">1,240 XP</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="subjects" class="max-w-6xl mx-auto px-4 mb-24">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <h2 class="text-3xl font-bold mb-2">Choose your path</h2>
+        <p class="text-talimi-muted">Start with the fundamentals</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Math -->
+      <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
+        <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+          
+        </div>
+        <h3 class="text-xl font-bold mb-2">Elementary Math</h3>
+        <p class="text-talimi-muted text-sm mb-5">Numbers, fractions, geometry & problem solving aligned with both US and European standards.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full">42 lessons</span>
+          <span class="text-talimi-yellow font-semibold text-sm">Start →</span>
+        </div>
+      </div>
+
+      <!-- Science -->
+      <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+          
+        </div>
+        <h3 class="text-xl font-bold mb-2">Science</h3>
+        <p class="text-talimi-muted text-sm mb-5">Biology, physics basics, chemistry intro & scientific thinking for elementary & middle school.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">28 lessons</span>
+          <span class="text-talimi-yellow font-semibold text-sm">Start →</span>
+        </div>
+      </div>
+
+      <!-- ICT -->
+      <div class="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 cursor-pointer group">
+        <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition">
+          
+        </div>
+        <h3 class="text-xl font-bold mb-2">ICT</h3>
+        <p class="text-talimi-muted text-sm mb-5">Digital literacy, coding basics, internet safety and computational thinking.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full">35 lessons</span>
+          <span class="text-talimi-yellow font-semibold text-sm">Start →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / POSTS -->
+  <section id="community" class="max-w-6xl mx-auto px-4 mb-24">
+    <div class="mb-10">
+      <h2 class="text-3xl font-bold mb-2">Community</h2>
+      <p class="text-talimi-muted">Share progress, ask questions, celebrate wins</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Post 1 -->
+      <div class="bg-talimi-card border border-white/10 rounded-2xl p-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500"></div>
+          <div>
+            <p class="font-semibold text-sm">Aigerim K.</p>
+            <p class="text-xs text-talimi-muted">2 hours ago • Math</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed mb-4">
+          Just finished the fractions unit! Finally understand mixed numbers. 
+          Streak is now 18 days 
+        </p>
+        <div class="flex items-center gap-4 text-sm text-talimi-muted">
+          <button class="hover:text-talimi-yellow transition">24</button>
+          <button class="hover:text-talimi-accent transition">7</button>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="bg-talimi-card border border-white/10 rounded-2xl p-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-talimi-yellow to-orange-500"></div>
+          <div>
+            <p class="font-semibold text-sm">Daniyar M.</p>
+            <p class="text-xs text-talimi-muted">5 hours ago • ICT</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed mb-4">
+          Who else is learning Python basics here? Looking for study buddies in Almaty!
+        </p>
+        <div class="flex items-center gap-4 text-sm text-talimi-muted">
+          <button class="hover:text-talimi-yellow transition">41</button>
+          <button class="hover:text-talimi-accent transition">12</button>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="bg-talimi-card border border-white/10 rounded-2xl p-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500"></div>
+          <div>
+            <p class="font-semibold text-sm">Sara T.</p>
+            <p class="text-xs text-talimi-muted">Yesterday • Science</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed mb-4">
+          The photosynthesis lesson was so clear. My little brother finally gets it too!
+        </p>
+        <div class="flex items-center gap-4 text-sm text-talimi-muted">
+          <button class="hover:text-talimi-yellow transition">67</button>
+          <button class="hover:text-talimi-accent transition">9</button>
+        </div>
+      </div>
+
+      <!-- New post CTA -->
+      <div class="bg-talimi-navy/50 border border-dashed border-white/20 rounded-2xl p-5 flex flex-col items-center justify-center text-center min-h-[160px]">
+        <p class="text-talimi-muted mb-3">Share your progress</p>
+        <button class="bg-talimi-accent/20 text-talimi-accent font-medium px-5 py-2 rounded-xl text-sm hover:bg-talimi-accent/30 transition">
+          + Create post
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="max-w-6xl mx-auto px-4 mb-24">
+    <h2 class="text-3xl font-bold mb-10 text-center">Why Talimi feels better</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-yellow/20 flex items-center justify-center text-2xl mb-4"></div>
+        <h3 class="font-bold mb-2">Daily Streaks</h3>
+        <p class="text-sm text-talimi-muted">Build real habits with beautiful streak tracking and gentle reminders.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-talimi-accent/20 flex items-center justify-center text-2xl mb-4"></div>
+        <h3 class="font-bold mb-2">4 Languages</h3>
+        <p class="text-sm text-talimi-muted">Kazakh, Russian, English & Turkish — switch anytime.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-4"></div>
+        <h3 class="font-bold mb-2">Curriculum Flexible</h3>
+        <p class="text-sm text-talimi-muted">American & European systems supported from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-4xl mx-auto px-4 mb-24">
+    <div class="bg-gradient-to-r from-talimi-blue to-talimi-navy border border-white/10 rounded-3xl p-10 text-center">
+      <h2 class="text-3xl font-bold mb-4">Ready to start your streak?</h2>
+      <p class="text-talimi-muted mb-8 max-w-lg mx-auto">Join the first wave of Talimi learners. Free while in beta.</p>
+      <button class="bg-talimi-yellow text-talimi-dark font-bold px-10 py-4 rounded-2xl text-lg hover:scale-105 transition shadow-lg shadow-yellow-500/25">
+        Create free account
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-talimi-accent to-talimi-yellow flex items-center justify-center font-black text-talimi-dark text-sm">T</div>
+        <span class="font-semibold">Talimi</span>
+      </div>
+      <p class="text-sm text-talimi-muted">© 2026 Talimi • Built for the next generation of learners</p>
+      <div class="flex gap-4 text-sm text-talimi-muted">
+        <a href="https://github.com/NurZHK/Talimi" class="hover:text-white transition">GitHub</a>
+        <a href="#" class="hover:text-white transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple language switcher demo
+    const translations = {
+      en: {
+        heroTitle: "Learn <span class='text-talimi-yellow'>Math, Science & ICT</span><br/>the smart way",
+        start: "Start free →",
+        subjects: "Choose your path"
+      },
+      kk: {
+        heroTitle: "<span class='text-talimi-yellow'>Математика, Ғылым және АКТ</span>-ны<br/>ақылды түрде үйрен",
+        start: "Тегін бастау →",
+        subjects: "Жолыңызды таңдаңыз"
+      },
+      ru: {
+        heroTitle: "Изучай <span class='text-talimi-yellow'>Математику, Науку и ИКТ</span><br/>умно",
+        start: "Начать бесплатно →",
+        subjects: "Выбери свой путь"
+      },
+      tr: {
+        heroTitle: "<span class='text-talimi-yellow'>Matematik, Bilim ve BİT</span>'i<br/>akıllıca öğren",
+        start: "Ücretsiz başla →",
+        subjects: "Yolunu seç"
+      }
+    };
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      const lang = e.target.value;
+      // Demo: just show alert for now
+      console.log('Language changed to:', lang);
+      // You can expand full i18n later
+    });
+  </script>
+</body>
+</html>
