@@ -1,109 +1,672 @@
 <!DOCTYPE html>
-<html lang="kk" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B1220" />
   <title>Talimi — Learn smarter</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            talimi: {
-              dark: '#0B1220',
-              navy: '#0F1C2E',
-              blue: '#1E3A5F',
-              accent: '#3B82F6',
-              yellow: '#FBBF24',
-              card: '#152238',
-              muted: '#94A3B8'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: Inter, system-ui, sans-serif; background: #0B1220; }
-    .glass { background: rgba(21,34,56,0.75); backdrop-filter: blur(12px); }
+    :root {
+      --dark: #0B1220;
+      --navy: #0F1C2E;
+      --blue: #1E3A5F;
+      --accent: #3B82F6;
+      --yellow: #FBBF24;
+      --card: #152238;
+      --muted: #94A3B8;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(21, 34, 56, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem;
+    }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #3B82F6, #FBBF24);
+      display: flex; align-items: center; justify-content: center;
+      color: #0B1220; font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(59,130,246,0.35);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-select {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white); border-radius: 10px; padding: 8px 10px; font-size: 0.85rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 14px; font-weight: 600; transition: transform 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--yellow); color: var(--dark);
+      padding: 10px 18px; font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(251,191,36,0.25);
+    }
+    .btn-primary:hover { background: #f59e0b; }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2); padding: 10px 18px; font-size: 0.9rem;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.05); }
+
+    /* LAYOUT */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+
+    /* HERO */
+    .hero {
+      padding: 56px 0 32px;
+      background: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(30,58,95,0.45), transparent);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--yellow);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      color: var(--muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 28px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* STREAK CARD */
+    .streak-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-top: -8px; margin-bottom: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .streak-left { display: flex; align-items: center; gap: 14px; }
+    .streak-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, #f97316, #FBBF24);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.2rem; color: var(--dark);
+      box-shadow: 0 0 20px rgba(251,191,36,0.35);
+    }
+    .streak-label { font-size: 0.8rem; color: var(--muted); }
+    .streak-value { font-size: 1.25rem; font-weight: 700; }
+    .streak-value em { color: var(--yellow); font-style: normal; }
+    .week {
+      display: flex; gap: 6px; overflow-x: auto;
+    }
+    .day {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--navy); border: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 500; color: var(--muted); flex-shrink: 0;
+    }
+    .day.active {
+      background: var(--yellow); color: var(--dark); font-weight: 700; border-color: transparent;
+    }
+    .xp-box { text-align: right; }
+    .xp-box .streak-label { color: var(--muted); }
+    .xp-box .streak-value { color: var(--accent); }
+
+    /* SUBJECTS */
+    .grid-3 {
+      display: grid; gap: 14px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .subject-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 22px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59,130,246,0.4);
+      box-shadow: 0 12px 30px rgba(59,130,246,0.15);
+    }
+    .subject-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; margin-bottom: 14px;
+    }
+    .icon-math { background: rgba(59,130,246,0.2); color: #93c5fd; }
+    .icon-sci { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .icon-ict { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+    .subject-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .subject-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .subject-link { color: var(--yellow); font-weight: 600; font-size: 0.9rem; }
+
+    /* GRADES / LESSONS PANEL */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .panel.open { display: block; }
+    .grade-tabs {
+      display: flex; gap: 8px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 4px;
+    }
+    .grade-tab {
+      flex-shrink: 0;
+      background: var(--navy); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted); border-radius: 12px; padding: 8px 16px; font-size: 0.85rem; font-weight: 600;
+    }
+    .grade-tab.active {
+      background: var(--yellow); color: var(--dark); border-color: transparent;
+    }
+    .lesson {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--navy); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    .lesson h4 { font-size: 0.95rem; font-weight: 600; }
+    .lesson p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .lesson-meta {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .xp-tag {
+      background: rgba(59,130,246,0.2); color: #93c5fd;
+      font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .btn-sm {
+      background: var(--yellow); color: var(--dark);
+      font-size: 0.8rem; font-weight: 700; padding: 8px 14px; border-radius: 10px;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid; gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .features { grid-template-columns: repeat(3, 1fr); }
+    }
+    .feature {
+      text-align: center; padding: 20px 12px;
+    }
+    .feature-icon {
+      width: 48px; height: 48px; margin: 0 auto 12px;
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 800;
+    }
+    .feature h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature p { font-size: 0.88rem; color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px; padding: 40px 24px; text-align: center;
+    }
+    .cta h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; }
+    .cta p { color: var(--muted); margin-bottom: 22px; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 16px; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .footer a:hover { color: var(--white); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--card); border: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 20px; border-radius: 14px; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      opacity: 0; transition: all 0.3s; z-index: 100; pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* HIDDEN VIEWS */
+    .view { display: none; }
+    .view.active { display: block; }
   </style>
 </head>
-<body class="text-white min-h-screen">
-  <nav class="sticky top-0 z-50 glass border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-yellow-400 flex items-center justify-center font-black text-talimi-dark text-lg">T</div>
-        <span class="text-xl font-bold">Talimi</span>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="showHome(); return false;">
+        <div class="logo-mark">T</div>
+        <span>Talimi</span>
+      </a>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="kk">Қазақша</option>
+          <option value="ru">Русский</option>
+          <option value="tr">Türkçe</option>
+        </select>
+        <button class="btn btn-primary" onclick="showToast(t('comingSoon'))">Start</button>
       </div>
-      <a href="#subjects" class="bg-talimi-yellow text-talimi-dark font-semibold px-4 py-2 rounded-xl text-sm">Start Learning</a>
     </div>
   </nav>
 
-  <section class="max-w-6xl mx-auto px-4 py-16 md:py-24">
-    <div class="inline-flex items-center gap-2 bg-talimi-card border border-white/10 rounded-full px-4 py-1.5 text-sm mb-6">
-      <span class="w-2 h-2 rounded-full bg-talimi-yellow animate-pulse"></span>
-      <span class="text-talimi-muted">Beta · Kazakh first</span>
-    </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
-      Learn <span class="text-talimi-yellow">Math, Science & ICT</span><br/>the smart way
-    </h1>
-    <p class="text-lg text-talimi-muted mb-8 max-w-xl">
-      Duolingo-style learning for grades 1–4. Streaks, progress, and 4 languages.
-    </p>
-    <a href="#subjects" class="inline-block bg-talimi-yellow text-talimi-dark font-bold px-8 py-3.5 rounded-2xl text-lg shadow-lg shadow-yellow-500/20">Start free →</a>
-  </section>
-
-  <section class="max-w-6xl mx-auto px-4 -mt-4 mb-16">
-    <div class="bg-talimi-card border border-white/10 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-yellow-400 flex items-center justify-center text-2xl font-bold text-talimi-dark">12</div>
-        <div>
-          <p class="text-sm text-talimi-muted">Current streak</p>
-          <p class="text-xl font-bold">12 days <span class="text-talimi-yellow">on fire</span></p>
+  <!-- HOME -->
+  <div id="view-home" class="view active">
+    <section class="hero">
+      <div class="wrap">
+        <div class="badge"><span class="badge-dot"></span> <span data-i18n="badge">Beta · Kazakh first</span></div>
+        <h1 data-i18n-html="heroTitle">Learn <span>Math, Science & ICT</span><br/>the smart way</h1>
+        <p data-i18n="heroSub">Duolingo-style learning for grades 1–4. Daily streaks, progress tracking, and 4 languages.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+            <span data-i18n="startFree">Start free →</span>
+          </button>
+          <button class="btn btn-ghost" onclick="showToast(t('comingSoon'))">
+            <span data-i18n="watchDemo">Watch demo</span>
+          </button>
         </div>
       </div>
-      <div class="text-sm text-talimi-muted">XP this week: <span class="text-talimi-accent font-bold text-lg">1,240</span></div>
-    </div>
-  </section>
+    </section>
 
-  <section id="subjects" class="max-w-6xl mx-auto px-4 mb-20">
-    <h2 class="text-2xl md:text-3xl font-bold mb-2">Choose your path</h2>
-    <p class="text-talimi-muted mb-8">Grades 1–4 · American & European aligned</p>
-    <div class="grid sm:grid-cols-3 gap-5">
-      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
-        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-xl font-bold mb-4">M</div>
-        <h3 class="text-lg font-bold mb-1">Mathematics</h3>
-        <p class="text-sm text-talimi-muted mb-4">Numbers, fractions, geometry for grades 1–4.</p>
-        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
-      </div>
-      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl font-bold mb-4">S</div>
-        <h3 class="text-lg font-bold mb-1">Science</h3>
-        <p class="text-sm text-talimi-muted mb-4">Living things, weather, body, ecosystems.</p>
-        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
-      </div>
-      <div class="bg-talimi-card border border-white/10 rounded-3xl p-6">
-        <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-xl font-bold mb-4">I</div>
-        <h3 class="text-lg font-bold mb-1">ICT</h3>
-        <p class="text-sm text-talimi-muted mb-4">Computers, safety, coding basics.</p>
-        <span class="text-talimi-yellow font-semibold text-sm">Explore →</span>
+    <div class="wrap">
+      <div class="streak-card">
+        <div class="streak-left">
+          <div class="streak-icon" id="streakNum">12</div>
+          <div>
+            <div class="streak-label" data-i18n="streakLabel">Current streak</div>
+            <div class="streak-value"><span id="streakDays">12</span> <span data-i18n="days">days</span> <em data-i18n="onFire">on fire</em></div>
+          </div>
+        </div>
+        <div class="week">
+          <div class="day">M</div><div class="day">T</div><div class="day active">W</div>
+          <div class="day">T</div><div class="day">F</div><div class="day">S</div><div class="day">S</div>
+        </div>
+        <div class="xp-box">
+          <div class="streak-label" data-i18n="xpWeek">XP this week</div>
+          <div class="streak-value">1,240 XP</div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="max-w-4xl mx-auto px-4 mb-20">
-    <div class="bg-gradient-to-r from-talimi-blue to-talimi-navy border border-white/10 rounded-3xl p-8 md:p-10 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-3">Ready to start your streak?</h2>
-      <p class="text-talimi-muted mb-6">React app + Supabase auth is in the repo. Full app deploys via Vite when Pages is set to GitHub Actions.</p>
-      <a href="https://github.com/NurZHK/Talimi" class="inline-block bg-talimi-yellow text-talimi-dark font-bold px-8 py-3 rounded-2xl">View on GitHub</a>
-    </div>
-  </section>
+    <section class="section" id="subjects">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="choosePath">Choose your path</h2>
+        <p class="section-sub" data-i18n="gradesSub">Grades 1–4 · American & European aligned</p>
+        <div class="grid-3">
+          <div class="subject-card" onclick="openSubject('math')">
+            <div class="subject-icon icon-math">M</div>
+            <h3 data-i18n="math">Mathematics</h3>
+            <p data-i18n="mathDesc">Numbers, fractions, geometry for grades 1–4.</p>
+            <span class="subject-link" data-i18n="explore">Explore →</span>
+          </div>
+          <div class="subject-card" onclick="openSubject('science')">
+            <div class="subject-icon icon-sci">S</div>
+            <h3 data-i18n="science">Science</h3>
+            <p data-i18n="sciDesc">Living things, weather, body, ecosystems.</p>
+            <span class="subject-link" data-i18n="explore">Explore →</span>
+          </div>
+          <div class="subject-card" onclick="openSubject('ict')">
+            <div class="subject-icon icon-ict">I</div>
+            <h3 data-i18n="ict">ICT</h3>
+            <p data-i18n="ictDesc">Computers, safety, coding basics.</p>
+            <span class="subject-link" data-i18n="explore">Explore →</span>
+          </div>
+        </div>
 
-  <footer class="border-t border-white/5 py-8 text-center text-sm text-talimi-muted">
-    Talimi © 2026 · <a href="https://github.com/NurZHK/Talimi" class="hover:text-white">GitHub</a>
+        <div id="panel" class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <h3 id="panelTitle" style="font-size:1.15rem;font-weight:700;">Mathematics</h3>
+            <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.8rem;" onclick="closePanel()">✕</button>
+          </div>
+          <div class="grade-tabs" id="gradeTabs"></div>
+          <div id="lessonsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title" style="text-align:center;" data-i18n="whyTalimi">Why Talimi</h2>
+        <div class="features" style="margin-top:28px;">
+          <div class="feature">
+            <div class="feature-icon" style="background:rgba(251,191,36,0.2);color:var(--yellow);">12</div>
+            <h3 data-i18n="featStreak">Daily Streaks</h3>
+            <p data-i18n="featStreakDesc">Build real habits with streak tracking.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon" style="background:rgba(59,130,246,0.2);color:var(--accent);">4</div>
+            <h3 data-i18n="featLang">4 Languages</h3>
+            <p data-i18n="featLangDesc">Kazakh, Russian, English & Turkish.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon" style="background:rgba(168,85,247,0.2);color:#d8b4fe;">1-4</div>
+            <h3 data-i18n="featGrades">Grades 1–4</h3>
+            <p data-i18n="featGradesDesc">Structured elementary content.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta">
+          <h2 data-i18n="ctaTitle">Ready to start your streak?</h2>
+          <p data-i18n="ctaSub">Join the first wave of Talimi learners. Free while in beta.</p>
+          <button class="btn btn-primary" onclick="showToast(t('comingSoon'))" data-i18n="createAccount">Create free account</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div>Talimi © 2026 · <a href="https://github.com/NurZHK/Talimi">GitHub</a></div>
   </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ——— i18n ———
+    const dict = {
+      en: {
+        badge: 'Beta · Kazakh first',
+        heroTitle: 'Learn <span>Math, Science & ICT</span><br/>the smart way',
+        heroSub: 'Duolingo-style learning for grades 1–4. Daily streaks, progress tracking, and 4 languages.',
+        startFree: 'Start free →',
+        watchDemo: 'Watch demo',
+        streakLabel: 'Current streak',
+        days: 'days',
+        onFire: 'on fire',
+        xpWeek: 'XP this week',
+        choosePath: 'Choose your path',
+        gradesSub: 'Grades 1–4 · American & European aligned',
+        math: 'Mathematics', science: 'Science', ict: 'ICT',
+        mathDesc: 'Numbers, fractions, geometry for grades 1–4.',
+        sciDesc: 'Living things, weather, body, ecosystems.',
+        ictDesc: 'Computers, safety, coding basics.',
+        explore: 'Explore →',
+        whyTalimi: 'Why Talimi',
+        featStreak: 'Daily Streaks', featStreakDesc: 'Build real habits with streak tracking.',
+        featLang: '4 Languages', featLangDesc: 'Kazakh, Russian, English & Turkish.',
+        featGrades: 'Grades 1–4', featGradesDesc: 'Structured elementary content.',
+        ctaTitle: 'Ready to start your streak?',
+        ctaSub: 'Join the first wave of Talimi learners. Free while in beta.',
+        createAccount: 'Create free account',
+        comingSoon: 'Coming soon — account system next!',
+        start: 'Start',
+        grade: 'Grade'
+      },
+      kk: {
+        badge: 'Бета · Қазақша бірінші',
+        heroTitle: '<span>Математика, Ғылым және АКТ</span>-ны<br/>ақылды түрде үйрен',
+        heroSub: '1–4 сыныптарға арналған Duolingo стиліндегі оқу. Күнделікті стриктер және 4 тіл.',
+        startFree: 'Тегін бастау →',
+        watchDemo: 'Демо',
+        streakLabel: 'Қазіргі стрик',
+        days: 'күн',
+        onFire: 'оттай!',
+        xpWeek: 'Осы апта XP',
+        choosePath: 'Жолыңызды таңдаңыз',
+        gradesSub: '1–4 сынып · Американдық және еуропалық',
+        math: 'Математика', science: 'Ғылым', ict: 'АКТ',
+        mathDesc: 'Сандар, бөлшектер, геометрия.',
+        sciDesc: 'Тірі ағзалар, ауа райы, дене.',
+        ictDesc: 'Компьютер, қауіпсіздік, кодтау.',
+        explore: 'Ашу →',
+        whyTalimi: 'Неге Talimi',
+        featStreak: 'Күнделікті стрик', featStreakDesc: 'Нақты әдеттер қалыптастырыңыз.',
+        featLang: '4 тіл', featLangDesc: 'Қазақша, орысша, ағылшын, түрік.',
+        featGrades: '1–4 сынып', featGradesDesc: 'Бастауыш мектеп мазмұны.',
+        ctaTitle: 'Стрикті бастауға дайынсыз ба?',
+        ctaSub: 'Алғашқы Talimi оқушыларына қосылыңыз. Бетада тегін.',
+        createAccount: 'Тегін аккаунт',
+        comingSoon: 'Жақында — аккаунт жүйесі!',
+        start: 'Бастау',
+        grade: 'Сынып'
+      },
+      ru: {
+        badge: 'Бета · Сначала казахский',
+        heroTitle: 'Изучай <span>Математику, Науку и ИКТ</span><br/>умно',
+        heroSub: 'Обучение в стиле Duolingo для 1–4 классов. Стрики, прогресс и 4 языка.',
+        startFree: 'Начать бесплатно →',
+        watchDemo: 'Смотреть демо',
+        streakLabel: 'Текущий стрик',
+        days: 'дней',
+        onFire: 'огонь!',
+        xpWeek: 'XP за неделю',
+        choosePath: 'Выбери свой путь',
+        gradesSub: '1–4 класс · США и Европа',
+        math: 'Математика', science: 'Наука', ict: 'ИКТ',
+        mathDesc: 'Числа, дроби, геометрия.',
+        sciDesc: 'Живые организмы, погода, тело.',
+        ictDesc: 'Компьютер, безопасность, код.',
+        explore: 'Открыть →',
+        whyTalimi: 'Почему Talimi',
+        featStreak: 'Ежедневные стрики', featStreakDesc: 'Реальные привычки.',
+        featLang: '4 языка', featLangDesc: 'Казахский, русский, английский, турецкий.',
+        featGrades: '1–4 класс', featGradesDesc: 'Начальная школа.',
+        ctaTitle: 'Готов начать стрик?',
+        ctaSub: 'Присоединяйся к первым ученикам. Бесплатно в бете.',
+        createAccount: 'Создать аккаунт',
+        comingSoon: 'Скоро — система аккаунтов!',
+        start: 'Старт',
+        grade: 'Класс'
+      },
+      tr: {
+        badge: 'Beta · Önce Kazakça',
+        heroTitle: '<span>Matematik, Bilim ve BİT</span>\'i<br/>akıllıca öğren',
+        heroSub: '1–4. sınıflar için Duolingo tarzı öğrenme. Seriler, ilerleme ve 4 dil.',
+        startFree: 'Ücretsiz başla →',
+        watchDemo: 'Demo izle',
+        streakLabel: 'Mevcut seri',
+        days: 'gün',
+        onFire: 'ateş!',
+        xpWeek: 'Bu hafta XP',
+        choosePath: 'Yolunu seç',
+        gradesSub: '1–4. sınıf · ABD ve Avrupa',
+        math: 'Matematik', science: 'Bilim', ict: 'BİT',
+        mathDesc: 'Sayılar, kesirler, geometri.',
+        sciDesc: 'Canlılar, hava, vücut.',
+        ictDesc: 'Bilgisayar, güvenlik, kodlama.',
+        explore: 'Keşfet →',
+        whyTalimi: 'Neden Talimi',
+        featStreak: 'Günlük seriler', featStreakDesc: 'Gerçek alışkanlıklar.',
+        featLang: '4 dil', featLangDesc: 'Kazakça, Rusça, İngilizce, Türkçe.',
+        featGrades: '1–4. sınıf', featGradesDesc: 'İlkokul içeriği.',
+        ctaTitle: 'Serine başlamaya hazır mısın?',
+        ctaSub: 'İlk Talimi öğrencilerine katıl. Beta ücretsiz.',
+        createAccount: 'Ücretsiz hesap',
+        comingSoon: 'Yakında — hesap sistemi!',
+        start: 'Başla',
+        grade: 'Sınıf'
+      }
+    };
+
+    let lang = localStorage.getItem('talimi_lang') || 'en';
+
+    function t(key) {
+      return (dict[lang] && dict[lang][key]) || dict.en[key] || key;
+    }
+
+    function setLang(l) {
+      lang = l;
+      localStorage.setItem('talimi_lang', l);
+      document.getElementById('langSelect').value = l;
+      applyI18n();
+      if (currentSubject) renderLessons(currentSubject, currentGrade);
+    }
+
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+    }
+
+    // ——— Content ———
+    const content = {
+      math: {
+        nameKey: 'math',
+        1: [
+          { title: { en: 'Counting to 10', kk: '10-ға дейін санау', ru: 'Счёт до 10', tr: '10\'a kadar sayma' }, xp: 20, min: 8 },
+          { title: { en: 'Counting to 20', kk: '20-ға дейін санау', ru: 'Счёт до 20', tr: '20\'ye kadar' }, xp: 25, min: 10 },
+          { title: { en: 'Adding with objects', kk: 'Заттармен қосу', ru: 'Сложение с предметами', tr: 'Nesnelerle toplama' }, xp: 30, min: 12 }
+        ],
+        2: [
+          { title: { en: 'Tens and Ones', kk: 'Ондықтар мен бірліктер', ru: 'Десятки и единицы', tr: 'Onlar ve Birler' }, xp: 30, min: 12 },
+          { title: { en: 'Simple addition', kk: 'Қарапайым қосу', ru: 'Простое сложение', tr: 'Basit toplama' }, xp: 35, min: 12 }
+        ],
+        3: [
+          { title: { en: 'Times tables 2–5', kk: '2–5 кестесі', ru: 'Таблица 2–5', tr: '2–5 çarpım' }, xp: 40, min: 15 }
+        ],
+        4: [
+          { title: { en: 'What is a fraction?', kk: 'Бөлшек дегеніміз не?', ru: 'Что такое дробь?', tr: 'Kesir nedir?' }, xp: 45, min: 15 }
+        ]
+      },
+      science: {
+        nameKey: 'science',
+        1: [{ title: { en: 'Plants and Animals', kk: 'Өсімдіктер мен жануарлар', ru: 'Растения и животные', tr: 'Bitkiler ve Hayvanlar' }, xp: 25, min: 10 }],
+        2: [{ title: { en: 'Four seasons', kk: 'Төрт мезгіл', ru: 'Четыре сезона', tr: 'Dört mevsim' }, xp: 30, min: 12 }],
+        3: [{ title: { en: 'Bones and muscles', kk: 'Сүйектер мен бұлшықеттер', ru: 'Кости и мышцы', tr: 'Kemikler ve kaslar' }, xp: 35, min: 14 }],
+        4: [{ title: { en: 'Food chains', kk: 'Тағам тізбектері', ru: 'Пищевые цепи', tr: 'Besin zincirleri' }, xp: 40, min: 15 }]
+      },
+      ict: {
+        nameKey: 'ict',
+        1: [{ title: { en: 'What is a computer?', kk: 'Компьютер дегеніміз не?', ru: 'Что такое компьютер?', tr: 'Bilgisayar nedir?' }, xp: 20, min: 8 }],
+        2: [{ title: { en: 'Online safety rules', kk: 'Онлайн қауіпсіздік', ru: 'Безопасность в сети', tr: 'Çevrimiçi güvenlik' }, xp: 25, min: 10 }],
+        3: [{ title: { en: 'Sequences & loops', kk: 'Тізбектер мен циклдар', ru: 'Последовательности и циклы', tr: 'Diziler ve döngüler' }, xp: 40, min: 15 }],
+        4: [{ title: { en: 'Create a simple animation', kk: 'Қарапайым анимация', ru: 'Простая анимация', tr: 'Basit animasyon' }, xp: 50, min: 20 }]
+      }
+    };
+
+    let currentSubject = null;
+    let currentGrade = 1;
+
+    function openSubject(id) {
+      currentSubject = id;
+      currentGrade = 1;
+      const panel = document.getElementById('panel');
+      panel.classList.add('open');
+      document.getElementById('panelTitle').textContent = t(content[id].nameKey);
+
+      const tabs = document.getElementById('gradeTabs');
+      tabs.innerHTML = '';
+      [1,2,3,4].forEach(g => {
+        const b = document.createElement('button');
+        b.className = 'grade-tab' + (g === 1 ? ' active' : '');
+        b.textContent = t('grade') + ' ' + g;
+        b.onclick = () => {
+          currentGrade = g;
+          tabs.querySelectorAll('.grade-tab').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          renderLessons(id, g);
+        };
+        tabs.appendChild(b);
+      });
+      renderLessons(id, 1);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderLessons(id, grade) {
+      const list = document.getElementById('lessonsList');
+      const lessons = content[id][grade] || [];
+      if (!lessons.length) {
+        list.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Coming soon</p>';
+        return;
+      }
+      list.innerHTML = lessons.map(l => {
+        const title = l.title[lang] || l.title.en;
+        return `<div class="lesson">
+          <div>
+            <h4>${title}</h4>
+            <p>${l.min} min</p>
+          </div>
+          <div class="lesson-meta">
+            <span class="xp-tag">${l.xp} XP</span>
+            <button class="btn-sm" onclick="startLesson('${title.replace(/'/g, "\\'")}', ${l.xp})">${t('start')}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function closePanel() {
+      document.getElementById('panel').classList.remove('open');
+      currentSubject = null;
+    }
+
+    function startLesson(title, xp) {
+      // Simple streak bump demo
+      let streak = parseInt(localStorage.getItem('talimi_streak') || '12', 10);
+      const last = localStorage.getItem('talimi_last');
+      const today = new Date().toDateString();
+      if (last !== today) {
+        streak += 1;
+        localStorage.setItem('talimi_streak', String(streak));
+        localStorage.setItem('talimi_last', today);
+        document.getElementById('streakNum').textContent = streak;
+        document.getElementById('streakDays').textContent = streak;
+      }
+      showToast('+' + xp + ' XP · ' + title);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function showHome() {
+      closePanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Init
+    document.getElementById('langSelect').value = lang;
+    applyI18n();
+    const savedStreak = localStorage.getItem('talimi_streak');
+    if (savedStreak) {
+      document.getElementById('streakNum').textContent = savedStreak;
+      document.getElementById('streakDays').textContent = savedStreak;
+    }
+  </script>
 </body>
 </html>
