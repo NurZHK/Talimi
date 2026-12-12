@@ -15,7 +15,7 @@
   }
   
   .card-hover {
-    @apply transition-all duration-250 ease-out;
+    @apply transition-all duration-200 ease-out;
   }
   
   .card-hover:hover {
