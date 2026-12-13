@@ -4,6 +4,7 @@ import { X, Heart } from 'lucide-react'
 import { getSubject, Subject } from '../data/content'
 import { useProgress } from '../contexts/ProgressContext'
 import TalimBot, { Mood } from '../components/TalimBot'
+import Confetti from '../components/Confetti'
 
 const CHEER = ['Great job!', 'You got it!', 'Super smart!', 'Beep boop, correct!', 'Awesome!']
 const OOPS = ['Almost! Let’s try the next one.', 'Mistakes help us learn.', 'No worries, keep going!']
@@ -66,6 +67,7 @@ export default function LessonPage() {
   if (result) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        {result.win && <Confetti />}
         <div className="pop"><TalimBot mood={result.win ? 'cheer' : 'sad'} size={170} /></div>
         <h1 className="text-3xl font-extrabold mt-4">{result.win ? 'Lesson complete!' : 'Out of hearts'}</h1>
         <p className="text-talimi-muted mt-2 max-w-xs">

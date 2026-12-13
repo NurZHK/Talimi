@@ -30,3 +30,7 @@
 .bot-eye { animation: bot-blink 5s infinite; transform-origin: center; transform-box: fill-box; }
 .pop { animation: pop .5s ease-out; }
 @media (prefers-reduced-motion: reduce) { .bot-float, .bot-eye, .pop { animation: none !important; } }
+
+@keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0); opacity: 1 } 100% { transform: translateY(105vh) rotate(720deg); opacity: .9 } }
+.confetti { position: fixed; top: 0; width: 10px; height: 14px; border-radius: 2px; animation: confetti-fall linear forwards; pointer-events: none; z-index: 60; }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

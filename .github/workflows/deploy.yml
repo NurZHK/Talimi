@@ -1,9 +1,11 @@
-# Paused: Vite deploy was fighting with branch Pages and blanking the site.
-# Re-enable after adding VITE_SUPABASE_ANON_KEY secret and setting Pages → GitHub Actions only.
+# Builds the Vite app and deploys it to GitHub Pages on every push to main.
+# Pages source must be set to "GitHub Actions" (Settings → Pages).
 name: Deploy to GitHub Pages
 
 on:
-  workflow_dispatch:  # manual only for now
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
