@@ -1,171 +1,77 @@
 import { Link } from 'react-router-dom'
+import { Flame, Trophy, MessageCircle, Medal, Languages, Sparkles, Calculator, FlaskConical, Monitor, ChevronRight } from 'lucide-react'
+import TalimBot from '../components/TalimBot'
 import { subjects } from '../data/content'
-import { Calculator, FlaskConical, Monitor, Flame, Globe, BookOpen } from 'lucide-react'
 
-const iconMap: Record<string, any> = {
-  Calculator,
-  FlaskConical,
-  Monitor
-}
+const iconMap: Record<string, any> = { Calculator, FlaskConical, Monitor }
+const features = [
+  { icon: Flame, title: 'Daily streaks', text: 'Learn a little every day and watch your streak grow.' },
+  { icon: Medal, title: 'Badges', text: 'Unlock badges for streaks, XP and finished courses.' },
+  { icon: MessageCircle, title: 'Community posts', text: 'Share what you learned and cheer on other students.' },
+  { icon: Trophy, title: 'Leaderboard', text: 'See who earned the most XP this week.' },
+  { icon: Languages, title: 'Four languages', text: 'Kazakh, Russian, English and Turkish content.' },
+  { icon: Sparkles, title: 'Works without an account', text: 'Try lessons right away. Sign in to save progress everywhere.' },
+]
 
 export default function Home() {
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-talimi-blue/20 to-transparent" />
-        <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 relative">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-talimi-card border border-white/10 rounded-full px-4 py-1.5 text-sm mb-6">
-              <span className="w-2 h-2 rounded-full bg-talimi-yellow animate-pulse" />
-              <span className="text-talimi-muted">Beta • Kazakh first</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-              Learn{' '}
-              <span className="text-talimi-yellow">Math, Science & ICT</span>
-              <br />
-              the smart way
-            </h1>
-            <p className="text-lg text-talimi-muted mb-8 leading-relaxed">
-              Talimi brings gamified learning to elementary school.
-              Daily streaks, community, and curricula for grades 1–4.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/auth" className="btn-primary text-base">
-                Start free →
-              </Link>
-              <Link to="/dashboard" className="btn-secondary text-base">
-                View dashboard
-              </Link>
-            </div>
+      <section className="max-w-6xl mx-auto px-4 pt-12 pb-16 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.05]">Learn smarter. Stay consistent. Grow together.</h1>
+          <p className="mt-5 text-talimi-muted text-lg max-w-md">
+            Short Math and Science lessons for Grades 1–4. TalimBot cheers you on, one question at a time.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/subject/math" className="btn-primary">Try a lesson</Link>
+            <Link to="/auth" className="btn-secondary">Create account</Link>
+          </div>
+        </div>
+        <div className="flex justify-center">
+          <div className="relative">
+            <div className="absolute inset-0 -m-8 rounded-full bg-talimi-accent/20 blur-3xl" aria-hidden="true" />
+            <TalimBot mood="cheer" size={280} float className="relative" />
           </div>
         </div>
       </section>
 
-      {/* Streak preview */}
-      <section className="max-w-6xl mx-auto px-4 -mt-6 mb-16">
-        <div className="bg-talimi-card border border-white/10 rounded-3xl p-5 md:p-7 shadow-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-talimi-yellow flex items-center justify-center shadow-glow-yellow">
-                  <Flame className="text-talimi-dark" size={28} />
-                </div>
-                <div className="absolute -bottom-1 -right-1 bg-talimi-dark text-talimi-yellow text-xs font-bold px-2 py-0.5 rounded-full border border-talimi-yellow">
-                  12
-                </div>
-              </div>
-              <div>
-                <p className="text-sm text-talimi-muted">Current streak</p>
-                <p className="text-xl font-bold">12 days <span className="text-talimi-yellow">on fire</span></p>
-              </div>
-            </div>
-
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {['M','T','W','T','F','S','S'].map((d, i) => (
-                <div
-                  key={i}
-                  className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-sm font-medium
-                    ${i === 2 ? 'bg-talimi-yellow text-talimi-dark font-bold' : 'bg-talimi-navy border border-white/5'}`}
-                >
-                  {d}
-                </div>
-              ))}
-            </div>
-
-            <div className="text-left sm:text-right">
-              <p className="text-sm text-talimi-muted">XP this week</p>
-              <p className="text-xl font-bold text-talimi-accent">1,240 XP</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Subjects */}
-      <section id="subjects" className="max-w-6xl mx-auto px-4 mb-20">
-        <div className="mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-1">Choose your path</h2>
-          <p className="text-talimi-muted">Grades 1–4 • American & European aligned</p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {subjects.map((subject) => {
-            const Icon = iconMap[subject.icon] || Calculator
-            const colorMap: Record<string, string> = {
-              blue: 'bg-blue-500/20 text-blue-300',
-              emerald: 'bg-emerald-500/20 text-emerald-300',
-              purple: 'bg-purple-500/20 text-purple-300'
-            }
+      <section id="subjects" className="max-w-6xl mx-auto px-4 pb-16">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6">Pick a subject</h2>
+        <div className="grid sm:grid-cols-3 gap-4">
+          {subjects.map((s) => {
+            const Icon = iconMap[s.icon]
+            const live = s.id !== 'ict'
             return (
-              <Link
-                key={subject.id}
-                to={`/subject/${subject.id}`}
-                className="card-hover bg-talimi-card border border-white/10 rounded-3xl p-6 block"
-              >
-                <div className={`w-12 h-12 rounded-2xl ${colorMap[subject.color]} flex items-center justify-center mb-4`}>
-                  <Icon size={24} />
+              <Link key={s.id} to={`/subject/${s.id}`} className="card card-hover p-6 block">
+                <div className="w-12 h-12 rounded-2xl bg-talimi-accent/15 flex items-center justify-center mb-4">
+                  <Icon className="text-talimi-bot" size={26} />
                 </div>
-                <h3 className="text-lg font-bold mb-1">{subject.name.en}</h3>
-                <p className="text-sm text-talimi-muted mb-4">
-                  Grades 1–4 • Interactive lessons
+                <h3 className="text-xl font-bold">{s.name.en}</h3>
+                <p className="text-sm text-talimi-muted mt-1">
+                  {live ? 'Grade 1 and Grade 2 lessons are ready' : 'Lessons coming soon'}
                 </p>
-                <span className="text-talimi-yellow font-semibold text-sm">Explore →</span>
+                <span className="mt-4 inline-flex items-center text-sm font-bold text-talimi-yellow">Open <ChevronRight size={16} /></span>
               </Link>
             )
           })}
         </div>
       </section>
 
-      {/* Features */}
-      <section className="max-w-6xl mx-auto px-4 mb-20">
-        <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Why Talimi</h2>
-        <div className="grid sm:grid-cols-3 gap-6">
-          <div className="text-center p-5">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-talimi-yellow/20 flex items-center justify-center mb-3">
-              <Flame size={22} className="text-talimi-yellow" />
+      <section className="max-w-6xl mx-auto px-4 pb-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6">Everything in one place</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="card p-5">
+              <Icon className="text-talimi-yellow mb-3" size={24} />
+              <h3 className="font-bold text-lg">{title}</h3>
+              <p className="text-sm text-talimi-muted mt-1">{text}</p>
             </div>
-            <h3 className="font-bold mb-1">Daily Streaks</h3>
-            <p className="text-sm text-talimi-muted">Build real habits with streak tracking.</p>
-          </div>
-          <div className="text-center p-5">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-talimi-accent/20 flex items-center justify-center mb-3">
-              <Globe size={22} className="text-talimi-accent" />
-            </div>
-            <h3 className="font-bold mb-1">4 Languages</h3>
-            <p className="text-sm text-talimi-muted">Kazakh, Russian, English & Turkish.</p>
-          </div>
-          <div className="text-center p-5">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-purple-500/20 flex items-center justify-center mb-3">
-              <BookOpen size={22} className="text-purple-300" />
-            </div>
-            <h3 className="font-bold mb-1">Grades 1–4</h3>
-            <p className="text-sm text-talimi-muted">Structured content for elementary school.</p>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-4xl mx-auto px-4 mb-20">
-        <div className="bg-gradient-to-r from-talimi-blue to-talimi-navy border border-white/10 rounded-3xl p-8 md:p-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready to start your streak?</h2>
-          <p className="text-talimi-muted mb-6 max-w-md mx-auto">Join the first learners. Free while in beta.</p>
-          <Link to="/auth" className="btn-primary inline-block">
-            Create free account
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/5 py-8">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-talimi-muted">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">Talimi</span>
-            <span>© 2026</span>
-          </div>
-          <a href="https://github.com/NurZHK/Talimi" className="hover:text-white transition">
-            GitHub
-          </a>
-        </div>
+      <footer className="border-t border-white/5 py-8 text-center text-sm text-talimi-muted">
+        Made by NurZHK · Talimi
       </footer>
     </div>
   )

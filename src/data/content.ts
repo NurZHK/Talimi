@@ -1,3 +1,4 @@
+import { applyCurriculum } from './curriculum'
 export type Grade = 1 | 2 | 3 | 4
 export type Subject = 'math' | 'science' | 'ict'
 
@@ -18,6 +19,14 @@ export interface Lesson {
   xp: number
   durationMinutes: number
   completed?: boolean
+  icon?: string
+  quiz?: Quiz[]
+}
+
+export interface Quiz {
+  q: string
+  options: string[]
+  answer: number // index of the correct option
 }
 
 export interface Unit {
@@ -359,3 +368,5 @@ export function getLessonsForGrade(subjectId: Subject, grade: Grade) {
   const subject = getSubject(subjectId)
   return subject?.units[grade] || []
 }
+
+applyCurriculum(subjects)

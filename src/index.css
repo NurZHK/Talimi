@@ -3,32 +3,30 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-talimi-dark text-white font-sans;
-    -webkit-tap-highlight-color: transparent;
-  }
+  body { @apply bg-talimi-dark text-white font-sans; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
 }
 
 @layer components {
-  .glass {
-    @apply bg-talimi-card/70 backdrop-blur-xl border border-white/5;
-  }
-  
-  .card-hover {
-    @apply transition-all duration-200 ease-out;
-  }
-  
-  .card-hover:hover {
-    @apply -translate-y-1 shadow-glow-blue;
-  }
-  
+  .glass { @apply bg-talimi-card/70 backdrop-blur-xl border border-white/5; }
+  .card { @apply bg-talimi-card border border-white/10 rounded-3xl; }
+  .card-hover { @apply transition-all duration-200 ease-out; }
+  .card-hover:hover { @apply -translate-y-1 shadow-glow-blue; }
   .btn-primary {
-    @apply bg-talimi-yellow text-talimi-dark font-semibold rounded-2xl px-6 py-3 
-           hover:bg-yellow-400 active:scale-95 transition-all shadow-lg shadow-yellow-500/20;
+    @apply bg-talimi-yellow text-talimi-dark font-bold rounded-2xl px-6 py-3 transition-all inline-flex items-center justify-center gap-2;
+    box-shadow: 0 5px 0 #D99A0B;
   }
-  
-  .btn-secondary {
-    @apply border border-white/20 rounded-2xl px-6 py-3 font-medium 
-           hover:bg-white/5 active:scale-95 transition-all;
-  }
+  .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #D99A0B; }
+  .btn-primary:disabled { @apply opacity-50 cursor-not-allowed; }
+  .btn-secondary { @apply border border-white/20 rounded-2xl px-6 py-3 font-semibold hover:bg-white/5 active:scale-95 transition-all inline-flex items-center justify-center gap-2; }
+  .input { @apply w-full bg-talimi-navy border border-white/10 rounded-2xl px-4 py-3 text-sm placeholder:text-talimi-muted focus:border-talimi-accent outline-none; }
 }
+
+@keyframes bot-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes bot-blink { 0%,93%,100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+@keyframes pop { 0% { transform: scale(.6) rotate(-6deg) } 60% { transform: scale(1.08) } 100% { transform: none } }
+.bot-float { animation: bot-float 4s ease-in-out infinite; }
+.bot-eye { animation: bot-blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+.pop { animation: pop .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .bot-float, .bot-eye, .pop { animation: none !important; } }

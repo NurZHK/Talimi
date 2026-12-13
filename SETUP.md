@@ -6,11 +6,25 @@
 2. Paste everything from `supabase/schema.sql`
 3. Click **Run**
 
+### 1b. Run the v2 migration
+
+In the same SQL Editor, run everything from `supabase/migration_v2.sql`.
+This adds posts, likes, lesson progress, and the `complete_lesson()` function.
+
 ## 2. Add your anon key to the website
 
 1. Supabase → **Project Settings → API**
 2. Copy **anon public** key
-3. Edit `config.js` in this repo:
+3. Create a `.env` file (or a GitHub secret named `VITE_SUPABASE_ANON_KEY`):
+
+```env
+VITE_SUPABASE_URL=https://fitopykcipqwohuuupcf.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+(The old plain-JS site now lives in `legacy/` and still uses `config.js`.)
+
+3b. Old instructions for the legacy site:
 
 ```js
 window.TALIMI_CONFIG = {

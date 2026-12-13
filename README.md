@@ -7,7 +7,10 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 
 ## Features (current)
 
-- Dark theme with blue + yellow accents
+- Dark theme with blue + yellow accents, friendly rounded type (Baloo 2 + Nunito)
+- **TalimBot** mascot with moods (happy, cheer, sad, think)
+- Duolingo-style lesson path: Math and Science, Grades 1–2
+- XP, streaks, daily goal, badges, leaderboard, community posts
 - Custom SVG logo (no emojis)
 - Mobile-first responsive design
 - **Streak system**
@@ -81,11 +84,13 @@ src/
 - [x] Grades 1–4 content skeleton
 - [x] Mobile-first UI
 - [x] Custom logo & icons
-- [ ] Full lesson player / exercises
-- [ ] Progress saving to Supabase
-- [ ] Community posts backend
-- [ ] Full i18n
-- [ ] Leaderboards
+- [x] Lesson player with hearts, XP and TalimBot
+- [x] Progress saving (Supabase, or local for guests)
+- [x] Community posts + likes
+- [x] Leaderboard and badges
+- [ ] Full i18n (titles are kk/ru/en, questions are English)
+- [ ] Math and Science Grades 3–4, ICT lessons
+- [ ] Admin screen for lessons in the React app
 
 ---
 
