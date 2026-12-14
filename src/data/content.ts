@@ -21,11 +21,14 @@ export interface Lesson {
   completed?: boolean
   icon?: string
   quiz?: Quiz[]
+  learn?: { en: string; kk: string; ru: string; tr: string } // short explanation shown before the quiz
+  visual?: string // big picture line shown with the explanation
+  video?: string // optional YouTube video id, e.g. 'dQw4w9WgXcQ'
 }
 
 export interface Quiz {
-  q: string
-  options: string[]
+  q: Record<'en' | 'kk' | 'ru' | 'tr', string>
+  options: Record<'en' | 'kk' | 'ru' | 'tr', string[]>
   answer: number // index of the correct option
 }
 

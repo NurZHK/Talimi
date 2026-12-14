@@ -3,6 +3,7 @@ import { Trophy } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import TalimBot from '../components/TalimBot'
+import { useLang } from '../i18n'
 
 interface Row { id: string; full_name: string | null; xp: number; streak: number }
 const SAMPLE: Row[] = [
@@ -11,6 +12,7 @@ const SAMPLE: Row[] = [
 
 export default function Leaderboard() {
   const { user, configured } = useAuth()
+  const { t } = useLang()
   const [rows, setRows] = useState<Row[]>([])
   const [sample, setSample] = useState(false)
 
@@ -24,15 +26,15 @@ export default function Leaderboard() {
     <div className="max-w-xl mx-auto px-4 py-8">
       <div className="flex items-center gap-4 mb-6">
         <TalimBot mood="cheer" size={64} />
-        <div><h1 className="text-2xl md:text-3xl font-bold">Leaderboard</h1><p className="text-sm text-talimi-muted">Top learners by XP.</p></div>
+        <div><h1 className="text-2xl md:text-3xl font-bold">{t('board_title')}</h1><p className="text-sm text-talimi-muted">{t('board_sub')}</p></div>
       </div>
-      {sample && <p className="card p-3 mb-4 text-sm text-talimi-muted">Showing sample learners until Supabase is connected.</p>}
+      {sample && <p className="card p-3 mb-4 text-sm text-talimi-muted">{t('board_sample')}</p>}
       <ol className="space-y-2">
         {rows.map((r, i) => (
           <li key={r.id} className={`card p-4 flex items-center gap-4 ${r.id === user?.id ? '!border-talimi-yellow' : ''}`}>
             <span className="w-8 text-center font-display text-xl font-extrabold">{i < 3 ? <Trophy className={['text-talimi-yellow', 'text-slate-300', 'text-orange-400'][i]} size={22} /> : i + 1}</span>
-            <span className="flex-1 font-bold truncate">{r.full_name || 'Student'}</span>
-            <span className="text-sm text-talimi-muted">{r.streak} day streak</span>
+            <span className="flex-1 font-bold truncate">{r.full_name || t('student')}</span>
+            <span className="text-sm text-talimi-muted">{t('day_streak', { n: r.streak })}</span>
             <span className="font-bold text-talimi-yellow">{r.xp} XP</span>
           </li>
         ))}

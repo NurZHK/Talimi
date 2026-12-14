@@ -10,7 +10,13 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 - Dark theme with blue + yellow accents, friendly rounded type (Baloo 2 + Nunito)
 - **TalimBot** mascot with moods (happy, cheer, sad, think)
 - Duolingo-style lesson path: Math and Science, Grades 1–2
-- XP, streaks, daily goal, badges, leaderboard, community posts
+- XP, levels, streaks, daily goal, badges, leaderboard, community posts
+- Kazakh / Russian / English interface and lessons (`src/i18n.tsx`, `src/data/curriculum.ts`)
+- Learn-first step with text + illustrated stickers + optional YouTube video (`video` field per lesson)
+- Hints, read-aloud (browser voices), mistake review, star ratings, sound effects
+- Quick Math 30-second game
+- Mobile floating "island" navigation
+- Own SVG sticker set instead of emoji (`src/components/Sticker.tsx`, write `:apple:` in lesson text)
 - Custom SVG logo (no emojis)
 - Mobile-first responsive design
 - **Streak system**

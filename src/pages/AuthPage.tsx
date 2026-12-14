@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import Logo from '../components/Logo'
+import { useLang } from '../i18n'
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true)
@@ -11,6 +12,7 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false)
   const { signInWithEmail, signUpWithEmail } = useAuth()
   const navigate = useNavigate()
+  const { t } = useLang()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -24,7 +26,7 @@ export default function AuthPage() {
     setLoading(false)
 
     if (error) {
-      setError(error.message || 'Something went wrong')
+      setError(error.message || t('auth_error'))
     } else {
       navigate('/dashboard')
     }
@@ -36,10 +38,10 @@ export default function AuthPage() {
         <div className="text-center mb-8">
           <Logo size={48} className="justify-center mb-4" />
           <h1 className="text-2xl font-bold mb-1">
-            {isLogin ? 'Welcome back' : 'Create account'}
+            {isLogin ? t('auth_welcome') : t('auth_create')}
           </h1>
           <p className="text-talimi-muted text-sm">
-            {isLogin ? 'Continue your learning streak' : 'Start your free learning journey'}
+            {isLogin ? t('auth_welcome_sub') : t('auth_create_sub')}
           </p>
         </div>
 
@@ -51,7 +53,7 @@ export default function AuthPage() {
           )}
 
           <div>
-            <label className="block text-sm text-talimi-muted mb-1.5">Email</label>
+            <label className="block text-sm text-talimi-muted mb-1.5">{t('auth_email')}</label>
             <input
               type="email"
               required
@@ -63,7 +65,7 @@ export default function AuthPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-talimi-muted mb-1.5">Password</label>
+            <label className="block text-sm text-talimi-muted mb-1.5">{t('auth_pass')}</label>
             <input
               type="password"
               required
@@ -80,25 +82,22 @@ export default function AuthPage() {
             disabled={loading}
             className="btn-primary w-full disabled:opacity-60"
           >
-            {loading ? 'Please wait...' : isLogin ? 'Sign in' : 'Create account'}
+            {loading ? t('auth_wait') : isLogin ? t('sign_in') : t('auth_create')}
           </button>
 
           <p className="text-center text-sm text-talimi-muted pt-2">
-            {isLogin ? "Don't have an account?" : 'Already have an account?'}
+            {isLogin ? t('auth_no_acc') : t('auth_has_acc')}
             {' '}
             <button
               type="button"
               onClick={() => setIsLogin(!isLogin)}
               className="text-talimi-yellow font-medium hover:underline"
             >
-              {isLogin ? 'Sign up' : 'Sign in'}
+              {isLogin ? t('auth_signup') : t('sign_in')}
             </button>
           </p>
         </form>
 
-        <p className="text-center text-xs text-talimi-muted mt-6">
-          By continuing you agree to our Terms & Privacy Policy
-        </p>
       </div>
     </div>
   )

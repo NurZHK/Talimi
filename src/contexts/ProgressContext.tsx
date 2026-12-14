@@ -4,14 +4,15 @@ import { useAuth } from './AuthContext'
 import type { Stats } from '../data/badges'
 
 const GUEST_KEY = 'talimi_guest_v1'
-interface Saved { xp: number; streak: number; last: string; ids: string[] }
-const blank: Saved = { xp: 0, streak: 0, last: '', ids: [] }
+interface Saved { xp: number; streak: number; last: string; ids: string[]; scores: Record<string, number> }
+const blank: Saved = { xp: 0, streak: 0, last: '', ids: [], scores: {} }
 
 function readGuest(): Saved {
   try { return { ...blank, ...JSON.parse(localStorage.getItem(GUEST_KEY) || '{}') } } catch { return blank }
 }
 
 interface Ctx extends Stats {
+  scores: Record<string, number>
   loading: boolean
   signedIn: boolean
   /** Returns the XP actually earned (0 when replaying a finished lesson). */
@@ -29,9 +30,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     if (!remote || !user) { setData(readGuest()); setLoading(false); return }
     const [p, l] = await Promise.all([
       supabase.from('profiles').select('xp,streak').eq('id', user.id).maybeSingle(),
-      supabase.from('lesson_progress').select('lesson_key').eq('user_id', user.id),
+      supabase.from('lesson_progress').select('lesson_key,best_score').eq('user_id', user.id),
     ])
-    setData({ xp: p.data?.xp ?? 0, streak: p.data?.streak ?? 0, last: '', ids: (l.data ?? []).map((r: any) => r.lesson_key) })
+    setData({ xp: p.data?.xp ?? 0, streak: p.data?.streak ?? 0, last: '', ids: (l.data ?? []).map((r: any) => r.lesson_key), scores: Object.fromEntries((l.data ?? []).map((r: any) => [r.lesson_key, r.best_score])) })
     setLoading(false)
   }, [remote, user])
 
@@ -52,6 +53,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       streak: data.last === today ? data.streak : data.last === yesterday ? data.streak + 1 : 1,
       last: today,
       ids: first ? [...data.ids, lessonId] : data.ids,
+      scores: { ...data.scores, [lessonId]: Math.max(score, data.scores[lessonId] ?? 0) },
     }
     try { localStorage.setItem(GUEST_KEY, JSON.stringify(next)) } catch { /* storage may be blocked */ }
     setData(next)
@@ -59,7 +61,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [data, remote, load])
 
   const value = useMemo<Ctx>(() => ({
-    xp: data.xp, streak: data.streak, lessons: data.ids.length, ids: new Set(data.ids),
+    xp: data.xp, streak: data.streak, lessons: data.ids.length, ids: new Set(data.ids), scores: data.scores,
     loading, signedIn: remote, complete,
   }), [data, loading, remote, complete])
 

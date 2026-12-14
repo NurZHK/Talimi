@@ -4,6 +4,7 @@ import { Heart, Trash2, Send } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import TalimBot from '../components/TalimBot'
+import { useLang, Key } from '../i18n'
 
 const TAGS = ['Math', 'Science', 'Other']
 const DEMO = [
@@ -13,6 +14,7 @@ const DEMO = [
 
 export default function PostsPage() {
   const { user, configured } = useAuth()
+  const { t } = useLang()
   const [posts, setPosts] = useState<any[]>([])
   const [offline, setOffline] = useState(false)
   const [body, setBody] = useState('')
@@ -50,35 +52,35 @@ export default function PostsPage() {
     <div className="max-w-xl mx-auto px-4 py-8">
       <div className="flex items-center gap-4 mb-6">
         <TalimBot mood="happy" size={64} />
-        <div><h1 className="text-2xl md:text-3xl font-bold">Community posts</h1><p className="text-sm text-talimi-muted">Share what you learned today.</p></div>
+        <div><h1 className="text-2xl md:text-3xl font-bold">{t('posts_title')}</h1><p className="text-sm text-talimi-muted">{t('posts_sub')}</p></div>
       </div>
 
-      {offline && <p className="card p-3 mb-4 text-sm text-talimi-muted">Showing sample posts. Real posts appear once Supabase is connected.</p>}
+      {offline && <p className="card p-3 mb-4 text-sm text-talimi-muted">{t('posts_sample')}</p>}
 
       {user && !offline ? (
         <div className="card p-4 mb-6">
-          <textarea className="input" rows={3} maxLength={200} value={body} onChange={(e) => setBody(e.target.value)} placeholder="What did you learn?" aria-label="New post" />
+          <textarea className="input" rows={3} maxLength={200} value={body} onChange={(e) => setBody(e.target.value)} placeholder={t('posts_ph')} aria-label="New post" />
           <div className="flex items-center justify-between gap-3 mt-3">
-            <select className="input !w-auto" value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Topic">{TAGS.map((t) => <option key={t}>{t}</option>)}</select>
-            <button className="btn-primary !py-2" onClick={publish} disabled={!body.trim()}><Send size={16} />Post</button>
+            <select className="input !w-auto" value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Topic">{TAGS.map((x) => <option key={x} value={x}>{t(('topic_' + x) as Key)}</option>)}</select>
+            <button className="btn-primary !py-2" onClick={publish} disabled={!body.trim()}><Send size={16} />{t('post_btn')}</button>
           </div>
           {msg && <p className="text-sm text-red-400 mt-2">{msg}</p>}
         </div>
       ) : (
         <p className="card p-4 mb-6 text-sm">
-          <Link to="/auth" className="text-talimi-yellow font-bold underline">Sign in</Link> to write posts and like them.
+          <Link to="/auth" className="text-talimi-yellow font-bold underline">{t('sign_in')}</Link> {t('posts_signin_end')}
         </p>
       )}
 
       <div className="space-y-3">
         {posts.map((p) => {
-          const name = p.profiles?.username || p.profiles?.full_name || 'Student'
+          const name = p.profiles?.username || p.profiles?.full_name || t('student')
           const liked = Boolean(user && p.post_likes.some((l: any) => l.user_id === user.id))
           return (
             <article key={p.id} className="card p-4">
               <header className="flex items-center gap-3 mb-2">
                 <div className="w-9 h-9 rounded-full bg-talimi-accent/20 flex items-center justify-center font-bold">{name[0]?.toUpperCase()}</div>
-                <div><p className="font-bold leading-tight">{name}</p><p className="text-xs text-talimi-muted">{p.tag}</p></div>
+                <div><p className="font-bold leading-tight">{name}</p><p className="text-xs text-talimi-muted">{t(('topic_' + p.tag) as Key)}</p></div>
               </header>
               <p className="mb-3 break-words">{p.body}</p>
               <div className="flex items-center justify-between">
@@ -86,7 +88,7 @@ export default function PostsPage() {
                   <Heart size={14} fill={liked ? 'currentColor' : 'none'} />{p.post_likes.length}
                 </button>
                 {user && p.user_id === user.id && !offline && (
-                  <button onClick={() => remove(p.id)} className="text-talimi-muted hover:text-red-400 p-1" aria-label="Delete post"><Trash2 size={16} /></button>
+                  <button onClick={() => remove(p.id)} className="text-talimi-muted hover:text-red-400 p-1" aria-label={t('del')}><Trash2 size={16} /></button>
                 )}
               </div>
             </article>
