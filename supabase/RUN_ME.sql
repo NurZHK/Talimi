@@ -1,0 +1,143 @@
+-- ============================================================
+-- TALIMI — migration v2 (safe to run on top of schema.sql)
+-- Adds: lesson progress by key, XP/streak RPC, posts, likes,
+--       profile username/avatar, and protects xp/streak.
+-- Run in: Supabase Dashboard → SQL Editor → New query → Run
+-- ============================================================
+
+alter table public.profiles add column if not exists username text unique;
+alter table public.profiles add column if not exists avatar text default 'bot';
+
+-- Lesson progress keyed by the lesson id used in the app (e.g. 'm1-count')
+create table if not exists public.lesson_progress (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  lesson_key text not null,
+  best_score int not null default 0,
+  xp_earned int not null default 0,
+  completed_at timestamptz not null default now(),
+  primary key (user_id, lesson_key)
+);
+alter table public.lesson_progress enable row level security;
+drop policy if exists "own lesson progress" on public.lesson_progress;
+create policy "own lesson progress" on public.lesson_progress for select using (auth.uid() = user_id);
+-- writes go through complete_lesson() only
+
+-- Complete a lesson: saves progress, adds XP once, updates the streak
+create or replace function public.complete_lesson(p_lesson_key text, p_xp int, p_score int default 100)
+returns table(total_xp int, current_streak int)
+language plpgsql security definer set search_path = public as $$
+declare
+  uid uuid := auth.uid();
+  v_first boolean;
+  v_last date;
+  v_streak int;
+  v_xp int := least(greatest(coalesce(p_xp, 0), 0), 100);
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+
+  insert into public.lesson_progress (user_id, lesson_key, best_score, xp_earned)
+  values (uid, p_lesson_key, p_score, v_xp)
+  on conflict (user_id, lesson_key)
+    do update set best_score = greatest(public.lesson_progress.best_score, excluded.best_score)
+  returning (xmax = 0) into v_first;
+
+  select p.last_active_date, p.streak into v_last, v_streak from public.profiles p where p.id = uid;
+  if v_last is distinct from current_date then
+    v_streak := case when v_last = current_date - 1 then coalesce(v_streak, 0) + 1 else 1 end;
+  end if;
+
+  update public.profiles
+     set xp = profiles.xp + case when v_first then v_xp else 0 end,
+         streak = v_streak, last_active_date = current_date, updated_at = now()
+   where id = uid;
+
+  return query select p.xp, p.streak from public.profiles p where p.id = uid;
+end $$;
+grant execute on function public.complete_lesson(text, int, int) to authenticated;
+
+-- Stop students from editing their own xp / streak / role directly
+revoke update on public.profiles from authenticated;
+grant update (full_name, username, avatar, language) on public.profiles to authenticated;
+
+-- Community posts
+create table if not exists public.posts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  body text not null check (char_length(body) between 1 and 200),
+  tag text not null default 'Other' check (tag in ('Math','Science','Other')),
+  created_at timestamptz not null default now()
+);
+create index if not exists posts_created_idx on public.posts (created_at desc);
+
+create table if not exists public.post_likes (
+  post_id uuid not null references public.posts(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  primary key (post_id, user_id)
+);
+
+alter table public.posts enable row level security;
+alter table public.post_likes enable row level security;
+
+drop policy if exists "posts readable" on public.posts;
+create policy "posts readable" on public.posts for select using (true);
+drop policy if exists "write own posts" on public.posts;
+create policy "write own posts" on public.posts for insert with check (auth.uid() = user_id);
+drop policy if exists "delete own posts" on public.posts;
+create policy "delete own posts" on public.posts for delete using (
+  auth.uid() = user_id or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+drop policy if exists "likes readable" on public.post_likes;
+create policy "likes readable" on public.post_likes for select using (true);
+drop policy if exists "like as self" on public.post_likes;
+create policy "like as self" on public.post_likes for insert with check (auth.uid() = user_id);
+drop policy if exists "unlike as self" on public.post_likes;
+create policy "unlike as self" on public.post_likes for delete using (auth.uid() = user_id);
+
+-- ============================================================
+-- TALIMI — migration v3: student profile (birthday + grade),
+-- grades 1-11, more post topics, and privacy for children's data.
+-- Safe to re-run. Run AFTER migration_v2.sql (or use RUN_ME.sql).
+-- ============================================================
+
+-- 1) Birthday and grade on the profile
+alter table public.profiles add column if not exists birth_date date;
+alter table public.profiles add column if not exists grade int;
+alter table public.profiles drop constraint if exists profiles_grade_range;
+alter table public.profiles add constraint profiles_grade_range check (grade is null or grade between 1 and 11);
+alter table public.profiles drop constraint if exists profiles_birth_range;
+alter table public.profiles add constraint profiles_birth_range check (birth_date is null or birth_date between date '1990-01-01' and current_date);
+
+-- 2) Sign-up stores birthday + grade straight from the sign-up form
+--    (works even when email confirmation is turned on)
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v_birth date; v_grade int;
+begin
+  begin v_birth := nullif(new.raw_user_meta_data->>'birth_date', '')::date; exception when others then v_birth := null; end;
+  begin v_grade := nullif(new.raw_user_meta_data->>'grade', '')::int;       exception when others then v_grade := null; end;
+  if v_birth is not null and (v_birth < date '1990-01-01' or v_birth > current_date) then v_birth := null; end if;
+  if v_grade is not null and (v_grade < 1 or v_grade > 11) then v_grade := null; end if;
+  insert into public.profiles (id, email, full_name, birth_date, grade)
+  values (new.id, new.email, coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)), v_birth, v_grade);
+  return new;
+end $$;
+
+-- 3) Privacy: other people may only see public columns of a profile.
+--    email, birthday and grade are private to the student.
+revoke select on public.profiles from anon, authenticated;
+grant select (id, full_name, username, avatar, xp, streak, role, language, created_at) on public.profiles to anon, authenticated;
+revoke update on public.profiles from authenticated;
+grant update (full_name, username, avatar, language, birth_date, grade) on public.profiles to authenticated;
+
+-- A student reads their own private fields through this function
+create or replace function public.my_profile()
+returns table(grade int, birth_date date)
+language sql stable security definer set search_path = public as $$
+  select p.grade, p.birth_date from public.profiles p where p.id = auth.uid()
+$$;
+revoke all on function public.my_profile() from public, anon;
+grant execute on function public.my_profile() to authenticated;
+
+-- 4) Posts: more topics (Math, Science, Language, ICT, Chess, Other)
+alter table public.posts drop constraint if exists posts_tag_check;
+alter table public.posts add constraint posts_tag_check check (tag in ('Math','Science','Language','ICT','Chess','Other'));

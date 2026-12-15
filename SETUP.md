@@ -6,10 +6,12 @@
 2. Paste everything from `supabase/schema.sql`
 3. Click **Run**
 
-### 1b. Run the v2 migration
+### 1b. Run the migrations (one file)
 
-In the same SQL Editor, run everything from `supabase/migration_v2.sql`.
-This adds posts, likes, lesson progress, and the `complete_lesson()` function.
+In the same SQL Editor, run everything from `supabase/RUN_ME.sql`.
+It adds posts, likes, lesson progress, the `complete_lesson()` function, the student's
+birthday + grade, and hides private profile columns (email, birthday, grade) from other users.
+Safe to run more than once.
 
 ## 2. Add your anon key to the website
 
@@ -21,6 +23,8 @@ This adds posts, likes, lesson progress, and the `complete_lesson()` function.
 VITE_SUPABASE_URL=https://fitopykcipqwohuuupcf.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
+
+The publishable key (`sb_publishable_…`, formerly "anon key") is already built in as a fallback, so `.env` is optional.
 
 (The old plain-JS site now lives in `legacy/` and still uses `config.js`.)
 

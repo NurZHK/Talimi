@@ -1,31 +1,11 @@
 // Interactive lessons for Math & Science, Grades 1–2.
 // Everything is written in English (en), Kazakh (kk) and Russian (ru); Turkish falls back to English.
 // To add a video to any lesson, set its `video` field to a YouTube video id.
-import type { Quiz, SubjectContent, Lesson, Unit } from './content'
+import type { Unit } from './content'
 
-type Tri = [string, string, string]
-const T = ([en, kk, ru]: Tri) => ({ en, kk, ru, tr: en })
+import { q, lesson, unit } from './helpers'
 
-/** q('answerIndex', 'question|opt|opt|opt', kk?, ru?) — kk/ru default to the English text (good for pure numbers). */
-function q(answer: number, en: string, kk?: string, ru?: string): Quiz {
-  const E = en.split('|'), K = (kk ?? en).split('|'), R = (ru ?? en).split('|')
-  return {
-    answer,
-    q: { en: E[0], kk: K[0], ru: R[0], tr: E[0] },
-    options: { en: E.slice(1), kk: K.slice(1), ru: R.slice(1), tr: E.slice(1) },
-  }
-}
-
-function lesson(id: string, icon: string, title: Tri, xp: number, mins: number, learn: Tri, visual: string, quiz: Quiz[]): Lesson {
-  return {
-    id, icon, xp, durationMinutes: mins, visual, quiz,
-    title: T(title), learn: T(learn),
-    description: T([`${quiz.length} quick questions`, `${quiz.length} қысқа сұрақ`, `${quiz.length} коротких вопроса`]),
-  }
-}
-const unit = (id: string, title: Tri, lessons: Lesson[]): Unit => ({ id, title: T(title), lessons })
-
-const math1: Unit[] = [
+export const math1: Unit[] = [
   unit('m1-numbers', ['Numbers', 'Сандар', 'Числа'], [
     lesson('m1-count', 'Hash', ['Counting', 'Санау', 'Счёт'], 20, 5,
       ['Counting means saying numbers in order: 1, 2, 3… Touch each thing only once as you count.', 'Санау — сандарды ретімен айту: 1, 2, 3… Санағанда әр затты бір рет қана ұстаймыз.', 'Считать — значит называть числа по порядку: 1, 2, 3… Касайся каждого предмета только один раз.'],
@@ -66,7 +46,7 @@ const math1: Unit[] = [
   ]),
 ]
 
-const math2: Unit[] = [
+export const math2: Unit[] = [
   unit('m2-place', ['Place value', 'Разрядтар', 'Разряды'], [
     lesson('m2-tens', 'Hash', ['Tens and ones', 'Ондықтар мен бірліктер', 'Десятки и единицы'], 25, 6,
       ['A two-digit number has tens and ones. 52 is 5 tens and 2 ones.', 'Екі таңбалы санда ондық пен бірлік болады. 52 — 5 ондық және 2 бірлік.', 'В двузначном числе есть десятки и единицы. 52 — это 5 десятков и 2 единицы.'],
@@ -94,7 +74,7 @@ const math2: Unit[] = [
   ]),
 ]
 
-const sci1: Unit[] = [
+export const sci1: Unit[] = [
   unit('s1-life', ['Living things', 'Тірі табиғат', 'Живая природа'], [
     lesson('s1-living', 'Leaf', ['Living things', 'Тірі организмдер', 'Живые существа'], 20, 5,
       ['Living things grow, need food and water, and can have babies. Rocks and chairs are not alive.', 'Тірі жандар өседі, тамақ пен су қажет етеді және ұрпақ береді. Тас пен орындық тірі емес.', 'Живые существа растут, нуждаются в еде и воде и могут иметь потомство. Камни и стулья не живые.'],
@@ -125,7 +105,7 @@ const sci1: Unit[] = [
   ]),
 ]
 
-const sci2: Unit[] = [
+export const sci2: Unit[] = [
   unit('s2-plants', ['Plants', 'Өсімдіктер', 'Растения'], [
     lesson('s2-plants', 'Sprout', ['Plant life', 'Өсімдік өмірі', 'Жизнь растений'], 25, 6,
       ['A plant grows from a seed. Roots drink water and leaves use sunlight to make food.', 'Өсімдік тұқымнан өседі. Тамыр су сіңіреді, жапырақ күн сәулесімен тағам жасайды.', 'Растение вырастает из семечка. Корни впитывают воду, а листья используют свет, чтобы делать пищу.'],
@@ -160,11 +140,3 @@ const sci2: Unit[] = [
   ]),
 ]
 
-export function applyCurriculum(subjects: SubjectContent[]) {
-  const set = (id: string, g: 1 | 2, units: Unit[]) => {
-    const s = subjects.find((x) => x.id === id)
-    if (s) s.units[g] = units
-  }
-  set('math', 1, math1); set('math', 2, math2)
-  set('science', 1, sci1); set('science', 2, sci2)
-}

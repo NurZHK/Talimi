@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext'
 import TalimBot from '../components/TalimBot'
 import { useLang, Key } from '../i18n'
 
-const TAGS = ['Math', 'Science', 'Other']
+const TAGS = ['Math', 'Science', 'Language', 'ICT', 'Chess', 'Other']
 const DEMO = [
   { id: 'd1', body: 'I finished Counting and got every question right!', tag: 'Math', created_at: new Date().toISOString(), user_id: 'x', profiles: { full_name: 'Aiya' }, post_likes: [{ user_id: 'a' }, { user_id: 'b' }] },
   { id: 'd2', body: 'Ice is a solid and steam is a gas. Science is cool.', tag: 'Science', created_at: new Date().toISOString(), user_id: 'y', profiles: { full_name: 'Dani' }, post_likes: [{ user_id: 'a' }] },

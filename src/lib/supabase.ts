@@ -4,7 +4,9 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js'
 const FALLBACK_URL = 'https://fitopykcipqwohuuupcf.supabase.co'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || FALLBACK_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
+// The publishable key (formerly "anon key") is meant to be public; Row Level Security protects the data.
+const FALLBACK_KEY = 'sb_publishable_1Nz5HMTWhLq9TbVUxVZsvQ_DAn6Su6a'
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || FALLBACK_KEY
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
 
@@ -23,5 +25,7 @@ export type Profile = {
   streak: number
   xp: number
   language: 'kk' | 'ru' | 'en' | 'tr'
+  grade: number | null
+  birth_date: string | null
   created_at: string
 }

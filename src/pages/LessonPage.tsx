@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { X, Heart, PlayCircle, Lightbulb, Volume2 } from 'lucide-react'
-import { getSubject, Subject } from '../data/content'
+import { getSubject, gradeOfLesson } from '../data/content'
 import { useProgress } from '../contexts/ProgressContext'
 import { useLang } from '../i18n'
 import { beep } from '../lib/sound'
 import TalimBot, { Mood } from '../components/TalimBot'
 import Confetti from '../components/Confetti'
 import Rich from '../components/Sticker'
+import Mascot from '../components/Mascot'
+import ChessBoard from '../components/ChessBoard'
 
 const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)]
 const VOICE: Record<string, string> = { kk: 'kk-KZ', ru: 'ru-RU', en: 'en-US', tr: 'tr-TR' }
@@ -27,9 +29,9 @@ export default function LessonPage() {
   const navigate = useNavigate()
   const { complete } = useProgress()
   const { t, list, lang, loc } = useLang()
-  const subject = getSubject(sid as Subject)
+  const subject = getSubject(sid)
   const lesson = subject
-    ? ([1, 2, 3, 4] as const).flatMap((g) => subject.units[g].flatMap((u) => u.lessons)).find((l) => l.id === lessonId)
+    ? Object.values(subject.units).flat().flatMap((u) => u.lessons).find((l) => l.id === lessonId)
     : undefined
   const quiz = lesson?.quiz
 
@@ -46,7 +48,7 @@ export default function LessonPage() {
   const [result, setResult] = useState<null | { win: boolean; xp: number }>(null)
 
   const order = useMemo(() => (quiz ? quiz.map((q) => q.options.en.map((_, k) => k).sort(() => Math.random() - 0.5)) : []), [quiz])
-  const back = `/subject/${sid}${lessonId?.startsWith('m2') || lessonId?.startsWith('s2') ? '?grade=2' : ''}`
+  const back = `/subject/${sid}?grade=${subject ? gradeOfLesson(subject, lessonId ?? '') : 1}`
 
   if (!lesson || !quiz) {
     return (
@@ -66,12 +68,16 @@ export default function LessonPage() {
           <p className="font-bold text-talimi-muted">{t('learn_title')}</p>
         </div>
         <div className="flex-1 flex flex-col justify-center gap-6 py-6">
-          <h1 className="text-3xl font-extrabold">{loc(lesson.title)}</h1>
+          <div className="flex items-center gap-3">
+            {subject && <Mascot kind={subject.id} size={64} className="flex-none" />}
+            <h1 className="text-3xl font-extrabold">{loc(lesson.title)}</h1>
+          </div>
           {lesson.visual && <div className="card py-8 text-center text-5xl md:text-6xl font-display font-extrabold tracking-wide break-words px-3" aria-hidden="true"><Rich text={lesson.visual} size={64} /></div>}
           <div className="flex items-start gap-3">
             <TalimBot mood="happy" size={72} className="flex-none" />
             <p className="card !rounded-2xl px-4 py-3 text-lg leading-snug">{lesson.learn ? loc(lesson.learn) : loc(lesson.description!)}</p>
           </div>
+          {lesson.demo === 'chess' && <ChessBoard start={lessonId === 'c-knight' ? 'knight' : lessonId === 'c-pawn' ? 'pawn' : lessonId === 'c-rook' ? 'bishop' : 'rook'} />}
           {canSpeak && lesson.learn && (
             <button className="btn-secondary self-start !py-2 text-sm" onClick={() => speak(loc(lesson.learn!), lang)}><Volume2 size={16} />{t('listen')}</button>
           )}

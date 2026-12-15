@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { Flame, Trophy, MessageCircle, Medal, Languages, Gamepad2, Calculator, FlaskConical, Monitor, ChevronRight } from 'lucide-react'
+import { Flame, Trophy, MessageCircle, Medal, Languages, Gamepad2, ChevronRight } from 'lucide-react'
+import Mascot from '../components/Mascot'
 import TalimBot from '../components/TalimBot'
 import { subjects } from '../data/content'
 import { useLang, Key } from '../i18n'
 
-const iconMap: Record<string, any> = { Calculator, FlaskConical, Monitor }
 const features: { icon: any; t: Key; x: Key }[] = [
   { icon: Flame, t: 'f_streak_t', x: 'f_streak_x' }, { icon: Medal, t: 'f_badges_t', x: 'f_badges_x' },
   { icon: MessageCircle, t: 'f_posts_t', x: 'f_posts_x' }, { icon: Trophy, t: 'f_board_t', x: 'f_board_x' },
@@ -34,14 +34,13 @@ export default function Home() {
 
       <section id="subjects" className="max-w-6xl mx-auto px-4 pb-16">
         <h2 className="text-2xl md:text-3xl font-bold mb-6">{t('pick_subject')}</h2>
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {subjects.map((s) => {
-            const Icon = iconMap[s.icon]
             return (
               <Link key={s.id} to={`/subject/${s.id}`} className="card card-hover p-6 block">
-                <div className="w-12 h-12 rounded-2xl bg-talimi-accent/15 flex items-center justify-center mb-4"><Icon className="text-talimi-bot" size={26} /></div>
+                <Mascot kind={s.id} size={72} className="mb-3" />
                 <h3 className="text-xl font-bold">{loc(s.name)}</h3>
-                <p className="text-sm text-talimi-muted mt-1">{s.id !== 'ict' ? t('grades_ready') : t('coming_soon')}</p>
+                <p className="text-sm text-talimi-muted mt-1">{t('grades_ready')}</p>
                 <span className="mt-4 inline-flex items-center text-sm font-bold text-talimi-yellow">{t('open')} <ChevronRight size={16} /></span>
               </Link>
             )

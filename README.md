@@ -15,6 +15,12 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 - Learn-first step with text + illustrated stickers + optional YouTube video (`video` field per lesson)
 - Hints, read-aloud (browser voices), mistake review, star ratings, sound effects
 - Quick Math 30-second game
+- Grades 1–11: Math, Science, Language (English), ICT and Chess — 115 lessons, 378 questions, in Kazakh / Russian / English
+- Math for Grades 3–11 generates fresh practice every time (`src/data/math.ts`)
+- A mascot for every subject (Numi, Atomi, Lexi, Bytey, Rookie); TalimBot stays with you in all of them
+- Interactive chess board that shows how each piece moves
+- Student profile: birthday + grade (private), grade-based dashboard, birthday greeting
+- Curated learning resources per subject and grade (`src/data/resources.ts`)
 - Mobile floating "island" navigation
 - Own SVG sticker set instead of emoji (`src/components/Sticker.tsx`, write `:apple:` in lesson text)
 - Custom SVG logo (no emojis)

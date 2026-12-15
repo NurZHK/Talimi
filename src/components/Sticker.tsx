@@ -25,6 +25,12 @@ const S: Record<string, ReactNode> = {
   tri: <path d="M16 4l13 23H3z" fill="#FBBF24" stroke="#D99A0B" strokeWidth="1.500" strokeLinejoin="round" />,
   sq: <rect x="5" y="5" width="22" height="22" rx="3" fill="#3B82F6" />,
   circ: <circle cx="16" cy="16" r="12" fill="#F87171" />,
+  pawn: <><circle cx="16" cy="9" r="4.200" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" /><path d="M12 26c0-6 2-8 4-10 2 2 4 4 4 10z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" /><rect x="9" y="26" width="14" height="3.500" rx="1.500" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" /></>,
+  rook: <path d="M9 4h3.500v3H14.500V4h3v3H20V4h3.500v8L21 15v9.500h2.500V29H8.500v-4.500H11V15L9 12z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" />,
+  knight: <path d="M8 29c0-7 2-10 5-12-3 0-6-1-7-3l3-7 3-1 1-3 2 2c6 1 9 6 9 14v10z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" />,
+  bishop: <><circle cx="16" cy="5.500" r="2.300" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" /><path d="M16 8c6 3.500 7 9 3.500 13h-7C9 17 10 11.500 16 8z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" /><rect x="9" y="25.500" width="14" height="3.500" rx="1.500" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" /><rect x="11.500" y="21" width="9" height="4.500" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" /></>,
+  queen: <><path d="M6 11l4.500 10L13 9l3 12 3-12 2.500 12L26 11l-2 18H8z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" /><circle cx="6" cy="10" r="1.800" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.200" /><circle cx="16" cy="6" r="1.800" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.200" /><circle cx="26" cy="10" r="1.800" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.200" /></>,
+  king: <><path d="M15 2.500h2V5.500h3v2h-3V10.500h-2V7.500h-3v-2h3z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.200" strokeLinejoin="round" /><path d="M16 11c7 0 10 4.500 8.500 9L23 29H9L7.500 20C6 15.500 9 11 16 11z" fill="#F8FAFC" stroke="#1E293B" strokeWidth="1.500" strokeLinejoin="round" /></>,
   heart: <path d="M16 28C5 20 3 14 3 10a6.500 6.500 0 0 1 13-2 6.500 6.500 0 0 1 13 2c0 4-2 10-13 18z" fill="#EF4444" />,
 }
 

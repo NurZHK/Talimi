@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import Logo from '../components/Logo'
 import { useLang } from '../i18n'
+import { useProgress } from '../contexts/ProgressContext'
+import ProfileFields, { validBirth } from '../components/ProfileFields'
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true)
@@ -13,21 +15,26 @@ export default function AuthPage() {
   const { signInWithEmail, signUpWithEmail } = useAuth()
   const navigate = useNavigate()
   const { t } = useLang()
+  const { saveProfile } = useProgress()
+  const [birth, setBirth] = useState('')
+  const [grade, setGrade] = useState(0)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    if (!isLogin && (!validBirth(birth) || grade < 1)) { setError(t('age_error')); return }
     setLoading(true)
 
     const { error } = isLogin
       ? await signInWithEmail(email, password)
-      : await signUpWithEmail(email, password)
+      : await signUpWithEmail(email, password, { birth_date: birth, grade })
 
     setLoading(false)
 
     if (error) {
       setError(error.message || t('auth_error'))
     } else {
+      if (!isLogin) await saveProfile(grade, birth)
       navigate('/dashboard')
     }
   }
@@ -76,6 +83,8 @@ export default function AuthPage() {
               placeholder="••••••••"
             />
           </div>
+
+          {!isLogin && <ProfileFields birth={birth} grade={grade} onBirth={setBirth} onGrade={setGrade} />}
 
           <button
             type="submit"

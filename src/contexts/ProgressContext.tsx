@@ -4,6 +4,14 @@ import { useAuth } from './AuthContext'
 import type { Stats } from '../data/badges'
 
 const GUEST_KEY = 'talimi_guest_v1'
+const PROFILE_KEY = 'talimi_profile_v1'
+export interface Profile { grade: number | null; birth: string | null }
+const noProfile: Profile = { grade: null, birth: null }
+function readProfile(): Profile {
+  try { const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); return p ? { grade: p.grade ?? null, birth: p.birth ?? null } : noProfile } catch { return noProfile }
+}
+function writeProfile(p: Profile) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)) } catch { /* ignore */ } }
+
 interface Saved { xp: number; streak: number; last: string; ids: string[]; scores: Record<string, number> }
 const blank: Saved = { xp: 0, streak: 0, last: '', ids: [], scores: {} }
 
@@ -12,6 +20,8 @@ function readGuest(): Saved {
 }
 
 interface Ctx extends Stats {
+  profile: Profile
+  saveProfile: (grade: number, birth: string) => Promise<void>
   scores: Record<string, number>
   loading: boolean
   signedIn: boolean
@@ -24,6 +34,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const { user, configured } = useAuth()
   const [data, setData] = useState<Saved>(blank)
   const [loading, setLoading] = useState(true)
+  const [profile, setProfile] = useState<Profile>(readProfile)
   const remote = Boolean(user && configured)
 
   const load = useCallback(async () => {
@@ -33,6 +44,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       supabase.from('lesson_progress').select('lesson_key,best_score').eq('user_id', user.id),
     ])
     setData({ xp: p.data?.xp ?? 0, streak: p.data?.streak ?? 0, last: '', ids: (l.data ?? []).map((r: any) => r.lesson_key), scores: Object.fromEntries((l.data ?? []).map((r: any) => [r.lesson_key, r.best_score])) })
+    // Birthday + grade live in private columns, read through my_profile(). If the database has none yet, send the local copy up.
+    const mp = await supabase.rpc('my_profile')
+    const row = Array.isArray(mp.data) ? mp.data[0] : mp.data
+    if (!mp.error && row?.grade) { const pr = { grade: row.grade as number, birth: (row.birth_date as string) ?? null }; setProfile(pr); writeProfile(pr) }
+    else if (!mp.error) { const lp = readProfile(); if (lp.grade) await supabase.from('profiles').update({ grade: lp.grade, birth_date: lp.birth }).eq('id', user.id) }
     setLoading(false)
   }, [remote, user])
 
@@ -60,10 +76,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     return gained
   }, [data, remote, load])
 
+  const saveProfile = useCallback(async (grade: number, birth: string) => {
+    const pr = { grade, birth }
+    setProfile(pr); writeProfile(pr)
+    if (remote && user) await supabase.from('profiles').update({ grade, birth_date: birth }).eq('id', user.id)
+  }, [remote, user])
+
   const value = useMemo<Ctx>(() => ({
+    profile, saveProfile,
     xp: data.xp, streak: data.streak, lessons: data.ids.length, ids: new Set(data.ids), scores: data.scores,
     loading, signedIn: remote, complete,
-  }), [data, loading, remote, complete])
+  }), [data, loading, remote, complete, profile, saveProfile])
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }

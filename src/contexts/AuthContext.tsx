@@ -8,7 +8,7 @@ type AuthContextType = {
   loading: boolean
   configured: boolean
   signInWithEmail: (email: string, password: string) => Promise<{ error: any }>
-  signUpWithEmail: (email: string, password: string) => Promise<{ error: any }>
+  signUpWithEmail: (email: string, password: string, meta?: Record<string, string | number>) => Promise<{ error: any }>
   signOut: () => Promise<void>
 }
 
@@ -56,11 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error }
   }
 
-  const signUpWithEmail = async (email: string, password: string) => {
+  const signUpWithEmail = async (email: string, password: string, meta?: Record<string, string | number>) => {
     if (!isSupabaseConfigured) {
       return { error: { message: 'Supabase is not configured. Add VITE_SUPABASE_ANON_KEY.' } }
     }
-    const { error } = await supabase.auth.signUp({ email, password })
+    const { error } = await supabase.auth.signUp({ email, password, options: { data: meta } })
     return { error }
   }
 

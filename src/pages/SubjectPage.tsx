@@ -1,18 +1,20 @@
 import { useParams, Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Check, Lock, Clock, Star } from 'lucide-react'
-import { getSubject, Grade } from '../data/content'
+import { ChevronLeft, Check, Lock, Clock, Star, ExternalLink } from 'lucide-react'
+import { getSubject, GRADES, Grade, lessonsFor } from '../data/content'
+import { resources } from '../data/resources'
 import { useProgress } from '../contexts/ProgressContext'
 import { iconMap } from '../components/icons'
-import TalimBot from '../components/TalimBot'
 import { useLang } from '../i18n'
+import TalimBot from '../components/TalimBot'
+import Mascot, { MASCOTS } from '../components/Mascot'
 
 export default function SubjectPage() {
   const { id } = useParams<{ id: string }>()
   const [params, setParams] = useSearchParams()
-  const { ids, scores } = useProgress()
+  const { ids, scores, profile } = useProgress()
   const { t, loc } = useLang()
-  const subject = getSubject(id as any)
-  const grade = (Number(params.get('grade')) || 1) as Grade
+  const subject = getSubject(id)
+  const grade = (Number(params.get('grade')) || profile.grade || 1) as Grade
 
   if (!subject) {
     return (
@@ -23,32 +25,38 @@ export default function SubjectPage() {
     )
   }
 
-  const Icon = iconMap[subject.icon]
+  const mascot = MASCOTS[subject.id]
   const units = subject.units[grade] || []
-  const flat = units.flatMap((u) => u.lessons)
-  const playable = flat.filter((l) => l.quiz)
-  const nextId = playable.find((l) => !ids.has(l.id))?.id
+  const flat = lessonsFor(subject, grade)
+  const nextId = flat.find((l) => l.quiz && !ids.has(l.id))?.id
+  const links = resources.filter((r) => r.subjects.includes(subject.id) && grade >= r.from && grade <= r.to)
 
   return (
     <div className="max-w-xl mx-auto px-4 py-8">
       <Link to="/dashboard" className="inline-flex items-center gap-1 text-sm text-talimi-muted hover:text-white mb-6"><ChevronLeft size={16} /> {t('courses')}</Link>
 
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-14 h-14 rounded-2xl bg-talimi-accent/15 flex items-center justify-center"><Icon size={28} className="text-talimi-bot" /></div>
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold">{loc(subject.name)} ({t('grade', { n: grade })})</h1>
-          <p className="text-talimi-muted text-sm">{playable.length ? t('lessons_of', { n: flat.filter((l) => ids.has(l.id)).length, m: flat.length }) : t('coming_soon')}</p>
+      <div className="card p-4 flex items-center gap-4 mb-4">
+        <Mascot kind={subject.id} size={84} className="flex-none" />
+        <div className="min-w-0">
+          <h1 className="text-2xl md:text-3xl font-bold">{loc(subject.name)}{!subject.gradeless && ` (${t('grade', { n: grade })})`}</h1>
+          <p className="text-talimi-muted text-sm">{subject.gradeless ? t('chess_note') : flat.length ? t('lessons_of', { n: flat.filter((l) => ids.has(l.id)).length, m: flat.length }) : t('coming_soon')}</p>
         </div>
       </div>
-
-      <div className="flex gap-2 mb-8 overflow-x-auto pb-1" role="tablist" aria-label={t('grade', { n: '' })}>
-        {([1, 2, 3, 4] as Grade[]).map((g) => (
-          <button key={g} role="tab" aria-selected={grade === g} onClick={() => setParams({ grade: String(g) })}
-            className={`flex-shrink-0 px-5 py-2.5 rounded-2xl text-sm font-bold transition ${grade === g ? 'bg-talimi-yellow text-talimi-dark' : 'card !rounded-2xl text-talimi-muted hover:text-white'}`}>
-            {t('grade', { n: g })}
-          </button>
-        ))}
+      <div className="flex items-start gap-3 mb-6">
+        <TalimBot mood="happy" size={52} className="flex-none" cap />
+        <p className="card !rounded-2xl px-4 py-2 text-sm"><b>{mascot.name}:</b> {loc(mascot.say)} <span className="text-talimi-muted">{t('with_talimi')}</span></p>
       </div>
+
+      {!subject.gradeless && (
+        <div className="flex gap-2 mb-8 overflow-x-auto pb-1" role="tablist" aria-label={t('grade_label')}>
+          {GRADES.map((g) => (
+            <button key={g} role="tab" aria-selected={grade === g} onClick={() => setParams({ grade: String(g) })}
+              className={`flex-shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition ${grade === g ? 'bg-talimi-yellow text-talimi-dark' : 'card !rounded-2xl text-talimi-muted hover:text-white'}`}>
+              {t('grade', { n: g })}
+            </button>
+          ))}
+        </div>
+      )}
 
       {units.length === 0 ? <p className="text-talimi-muted">{t('subj_soon')}</p> : (
         <div className="flex flex-col items-center">
@@ -56,7 +64,7 @@ export default function SubjectPage() {
             <section key={u.id} className="w-full flex flex-col items-center">
               <h2 className="w-full text-center text-sm font-bold text-talimi-muted border-t border-white/10 pt-4 mb-6">{loc(u.title)}</h2>
               {u.lessons.map((l, i) => {
-                const LIcon = iconMap[l.icon || 'BookOpen']
+                const LIcon = iconMap[l.icon || 'BookOpen'] || iconMap.BookOpen
                 const done = ids.has(l.id)
                 const prev = flat[flat.indexOf(l) - 1]
                 const open = Boolean(l.quiz) && (!prev || ids.has(prev.id))
@@ -73,7 +81,7 @@ export default function SubjectPage() {
                         {done ? <Check size={34} strokeWidth={3} /> : open ? <LIcon size={32} /> : <Lock size={26} />}
                       </div>
                     </div>
-                    <p className="mt-3 text-sm font-bold text-center max-w-[140px]">{loc(l.title)}</p>
+                    <p className="mt-3 text-sm font-bold text-center max-w-[150px]">{loc(l.title)}</p>
                     {done && (
                       <span className="flex gap-0.5 mt-0.5" aria-hidden="true">
                         {[33, 66, 100].map((n) => <Star key={n} size={14} className={(scores[l.id] ?? 100) >= n ? 'text-talimi-yellow' : 'text-white/20'} fill="currentColor" />)}
@@ -89,6 +97,21 @@ export default function SubjectPage() {
             </section>
           ))}
         </div>
+      )}
+
+      {links.length > 0 && (
+        <section className="mt-6">
+          <h2 className="text-xl font-bold">{t('resources_title')}</h2>
+          <p className="text-xs text-talimi-muted mb-3">{t('resources_note')}</p>
+          <div className="space-y-2">
+            {links.map((r) => (
+              <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="card card-hover p-4 flex items-start gap-3">
+                <div className="flex-1 min-w-0"><p className="font-bold">{r.name}</p><p className="text-sm text-talimi-muted">{loc(r.desc)}</p></div>
+                <ExternalLink size={18} className="text-talimi-yellow flex-none mt-1" />
+              </a>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   )
