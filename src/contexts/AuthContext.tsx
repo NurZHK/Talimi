@@ -60,7 +60,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!isSupabaseConfigured) {
       return { error: { message: 'Supabase is not configured. Add VITE_SUPABASE_ANON_KEY.' } }
     }
-    const { error } = await supabase.auth.signUp({ email, password, options: { data: meta } })
+    // Send the confirmation link back to the site the student signed up on (works for any website you host Talimi on).
+    // The address must also be allowed in Supabase: Authentication → URL Configuration → Redirect URLs.
+    const emailRedirectTo = (import.meta.env.VITE_SITE_URL as string | undefined) || `${window.location.origin}${import.meta.env.BASE_URL}`
+    const { error } = await supabase.auth.signUp({ email, password, options: { data: meta, emailRedirectTo } })
     return { error }
   }
 
