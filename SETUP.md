@@ -13,6 +13,10 @@ It adds posts, likes, lesson progress, the `complete_lesson()` function, the stu
 birthday + grade, and hides private profile columns (email, birthday, grade) from other users.
 Safe to run more than once.
 
+**Admin mode:** sign up with `nur.games.dev@gmail.com` FIRST, then run `RUN_ME.sql`. It makes that account an admin
+(the database checks this, not just the page). To skip email confirmation turn off
+*Authentication → Providers → Email → Confirm email*.
+
 ## 2. Add your anon key to the website
 
 1. Supabase → **Project Settings → API**

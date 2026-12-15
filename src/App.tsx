@@ -1,7 +1,9 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
 import { LangProvider } from './i18n'
 import { ProgressProvider } from './contexts/ProgressContext'
+import { ContentProvider } from './contexts/ContentContext'
+import AdminPage from './pages/AdminPage'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
 import SubjectPage from './pages/SubjectPage'
@@ -12,11 +14,17 @@ import PlayPage from './pages/PlayPage'
 import AuthPage from './pages/AuthPage'
 import Navbar from './components/Navbar'
 
+function Page({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  return <div key={pathname} className="page-in">{children}</div>
+}
+
 function App() {
   return (
     <LangProvider>
     <AuthProvider>
       <ProgressProvider>
+      <ContentProvider>
         <div className="min-h-screen flex flex-col">
           <Routes>
             <Route path="/lesson/:subject/:lessonId" element={<LessonPage />} />
@@ -24,7 +32,7 @@ function App() {
               <>
                 <Navbar />
                 <main className="flex-1 pb-28 md:pb-0">
-                  <Routes>
+                  <Page><Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/subject/:id" element={<SubjectPage />} />
@@ -32,12 +40,14 @@ function App() {
                     <Route path="/leaderboard" element={<Leaderboard />} />
                     <Route path="/play" element={<PlayPage />} />
                     <Route path="/auth" element={<AuthPage />} />
-                  </Routes>
+                    <Route path="/admin" element={<AdminPage />} />
+                  </Routes></Page>
                 </main>
               </>
             } />
           </Routes>
         </div>
+      </ContentProvider>
       </ProgressProvider>
     </AuthProvider>
     </LangProvider>

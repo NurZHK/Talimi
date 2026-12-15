@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { X, Heart, PlayCircle, Lightbulb, Volume2 } from 'lucide-react'
+import { X, Heart, PlayCircle, Lightbulb, Volume2, Check, X as Cross } from 'lucide-react'
 import { getSubject, gradeOfLesson } from '../data/content'
 import { useProgress } from '../contexts/ProgressContext'
+import { useContent } from '../contexts/ContentContext'
 import { useLang } from '../i18n'
 import { beep } from '../lib/sound'
 import TalimBot, { Mood } from '../components/TalimBot'
 import Confetti from '../components/Confetti'
+import Burst from '../components/Burst'
+import CountUp from '../components/CountUp'
 import Rich from '../components/Sticker'
 import Mascot from '../components/Mascot'
 import ChessBoard from '../components/ChessBoard'
@@ -29,6 +32,7 @@ export default function LessonPage() {
   const navigate = useNavigate()
   const { complete } = useProgress()
   const { t, list, lang, loc } = useLang()
+  useContent() // re-render when teacher lessons load
   const subject = getSubject(sid)
   const lesson = subject
     ? Object.values(subject.units).flat().flatMap((u) => u.lessons).find((l) => l.id === lessonId)
@@ -132,6 +136,7 @@ export default function LessonPage() {
         {result.win && <Confetti />}
         <div className="pop"><TalimBot mood={result.win ? 'cheer' : 'sad'} size={170} cap={result.win} /></div>
         <h1 className="text-3xl font-extrabold mt-4">{result.win ? t('done_title') : t('hearts_out')}</h1>
+        {result.win && result.xp > 0 && <p className="text-5xl font-display font-extrabold text-talimi-yellow mt-3 fade-up">+<CountUp to={result.xp} /> XP</p>}
         <p className="text-talimi-muted mt-2 max-w-xs">
           {result.win ? `${t('correct_of', { n: correct, m: quiz.length })} ${result.xp > 0 ? t('xp_earned', { n: result.xp }) : t('no_xp')}` : t('hearts_text')}
         </p>
@@ -161,12 +166,14 @@ export default function LessonPage() {
         <div className="flex-1 h-4 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={quiz.length} aria-valuenow={i}>
           <div className="h-full bg-talimi-mint transition-all" style={{ width: `${(i / quiz.length) * 100}%` }} />
         </div>
-        <span className="flex items-center gap-1 font-bold text-red-400"><Heart size={18} fill="currentColor" />{hearts}</span>
+        <span key={hearts} className="heart-pop flex items-center gap-1 font-bold text-red-400"><Heart size={18} fill="currentColor" />{hearts}</span>
       </div>
 
       <div className="flex-1 flex flex-col justify-center gap-6 py-6">
         <div className="flex items-center gap-3">
-          <TalimBot mood={say.mood} size={80} className="flex-none" />
+          <div key={`${i}-${checked}`} className={`flex-none ${checked ? (say.mood === 'cheer' ? 'bot-jump' : say.mood === 'sad' ? 'bot-shake' : '') : ''}`}>
+            <TalimBot mood={say.mood} size={80} />
+          </div>
           <p className="card !rounded-2xl px-4 py-2 text-sm font-semibold">{say.text}</p>
         </div>
         <div className="flex items-start justify-between gap-3">
@@ -178,9 +185,14 @@ export default function LessonPage() {
             const state = checked ? (k === q.answer ? 'right' : k === picked ? 'wrong' : '') : k === picked ? 'sel' : ''
             return (
               <button key={k} disabled={checked || hidden.includes(k)} onClick={() => setPicked(k)}
-                className={`w-full text-left text-lg font-bold rounded-2xl border-2 px-5 py-4 transition card ${
-                  state === 'right' ? '!border-green-400 !bg-green-500/20' : state === 'wrong' ? '!border-red-400 !bg-red-500/20' : state === 'sel' ? '!border-talimi-accent !bg-talimi-accent/15' : 'hover:bg-white/5'} ${hidden.includes(k) ? 'opacity-20 line-through' : ''}`}>
-                <Rich text={opts[k]} size={26} />
+                className={`relative w-full text-left text-lg font-bold rounded-2xl border-2 px-5 py-4 transition card ${
+                  state === 'right' ? `!border-green-400 !bg-green-500/20 ${picked === q.answer ? 'anim-correct' : ''}` : state === 'wrong' ? '!border-red-400 !bg-red-500/20 anim-wrong' : state === 'sel' ? '!border-talimi-accent !bg-talimi-accent/15' : 'hover:bg-white/5'} ${hidden.includes(k) ? 'opacity-20 line-through' : ''}`}>
+                <span className="flex items-center justify-between gap-2">
+                  <span><Rich text={opts[k]} size={26} /></span>
+                  {state === 'right' && <Check className="pop text-green-400 flex-none" size={22} />}
+                  {state === 'wrong' && <Cross className="pop text-red-400 flex-none" size={22} />}
+                </span>
+                {state === 'right' && picked === q.answer && <Burst />}
               </button>
             )
           })}

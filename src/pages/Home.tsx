@@ -3,6 +3,7 @@ import { Flame, Trophy, MessageCircle, Medal, Languages, Gamepad2, ChevronRight 
 import Mascot from '../components/Mascot'
 import TalimBot from '../components/TalimBot'
 import { subjects } from '../data/content'
+import { useContent } from '../contexts/ContentContext'
 import { useLang, Key } from '../i18n'
 
 const features: { icon: any; t: Key; x: Key }[] = [
@@ -13,6 +14,7 @@ const features: { icon: any; t: Key; x: Key }[] = [
 
 export default function Home() {
   const { t, loc } = useLang()
+  useContent() // re-render when teacher lessons load
   return (
     <div>
       <section className="max-w-6xl mx-auto px-4 pt-12 pb-16 grid md:grid-cols-2 gap-8 items-center">
@@ -35,9 +37,9 @@ export default function Home() {
       <section id="subjects" className="max-w-6xl mx-auto px-4 pb-16">
         <h2 className="text-2xl md:text-3xl font-bold mb-6">{t('pick_subject')}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {subjects.map((s) => {
+          {subjects.map((s, idx) => {
             return (
-              <Link key={s.id} to={`/subject/${s.id}`} className="card card-hover p-6 block">
+              <Link key={s.id} to={`/subject/${s.id}`} className="card card-hover p-6 block fade-up" style={{ animationDelay: `${idx * 80}ms` }}>
                 <Mascot kind={s.id} size={72} className="mb-3" />
                 <h3 className="text-xl font-bold">{loc(s.name)}</h3>
                 <p className="text-sm text-talimi-muted mt-1">{t('grades_ready')}</p>

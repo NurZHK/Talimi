@@ -6,6 +6,7 @@ import { useProgress } from '../contexts/ProgressContext'
 import { subjects, GRADES, Grade, lessonsFor } from '../data/content'
 import { badges, levelOf } from '../data/badges'
 import { iconMap } from '../components/icons'
+import { useContent } from '../contexts/ContentContext'
 import { useLang } from '../i18n'
 import TalimBot from '../components/TalimBot'
 import Mascot from '../components/Mascot'
@@ -19,6 +20,7 @@ export default function Dashboard() {
   const stats = useProgress()
   const { profile, saveProfile } = stats
   const { t, list, loc } = useLang()
+  useContent() // re-render when teacher lessons load
   const [viewGrade, setViewGrade] = useState<number | null>(null)
   const [birth, setBirth] = useState('')
   const [grade, setGrade] = useState(0)
@@ -89,12 +91,12 @@ export default function Dashboard() {
         ))}
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
-        {subjects.map((sub) => {
+        {subjects.map((sub, idx) => {
           const lessons = lessonsFor(sub, current)
           const done = lessons.filter((l) => stats.ids.has(l.id)).length
           const Icon = iconMap[sub.icon]
           return (
-            <Link key={sub.id} to={`/subject/${sub.id}?grade=${current}`} className="card card-hover p-5 flex items-center gap-4">
+            <Link key={sub.id} to={`/subject/${sub.id}?grade=${current}`} className="card card-hover p-5 flex items-center gap-4 fade-up" style={{ animationDelay: `${idx * 70}ms` }}>
               <Mascot kind={sub.id} size={56} className="flex-none" />
               <div className="flex-1 min-w-0">
                 <p className="font-bold flex items-center gap-1.5">{Icon && <Icon size={16} className="text-talimi-bot" />}{loc(sub.name)}</p>

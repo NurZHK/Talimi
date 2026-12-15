@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Flame, Zap, Volume2, VolumeX, BookOpen, Gamepad2, MessageCircle, Trophy, Menu, X, LogOut, LogIn } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { useProgress } from '../contexts/ProgressContext'
+import { useContent } from '../contexts/ContentContext'
 import { useLang, LANGS, Lang, Key } from '../i18n'
 import { isSoundOn, setSound } from '../lib/sound'
 import Logo from './Logo'
@@ -17,6 +18,7 @@ const links: { to: string; label: Key; Icon: typeof BookOpen }[] = [
 export default function Navbar() {
   const { user, signOut } = useAuth()
   const { xp, streak } = useProgress()
+  const { isAdmin } = useContent()
   const { t, lang, setLang } = useLang()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -47,6 +49,7 @@ export default function Navbar() {
           <Link to="/" aria-label="Talimi"><Logo size={38} /></Link>
           <div className="hidden md:flex items-center gap-1">
             {links.map((l) => <NavLink key={l.to} to={l.to} className={desk}>{t(l.label)}</NavLink>)}
+            {isAdmin && <NavLink to="/admin" className={desk}>Admin</NavLink>}
           </div>
           <div className="flex items-center gap-3">
             {stats}
@@ -74,6 +77,7 @@ export default function Navbar() {
             <span className="font-bold">{t('sound')}</span>
             <button aria-pressed={sound} onClick={toggleSound} className="btn-secondary !py-2 !px-4">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
           </div>
+          {isAdmin && <NavLink to="/admin" className="btn-secondary w-full">Admin</NavLink>}
           {user
             ? <button onClick={() => { signOut(); setSheet(false) }} className="btn-secondary w-full"><LogOut size={18} />{t('sign_out')}</button>
             : <button onClick={() => navigate('/auth')} className="btn-primary w-full"><LogIn size={18} />{t('sign_in')}</button>}

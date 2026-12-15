@@ -21,6 +21,8 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 - Interactive chess board that shows how each piece moves
 - Student profile: birthday + grade (private), grade-based dashboard, birthday greeting
 - Curated learning resources per subject and grade (`src/data/resources.ts`)
+- Admin mode (only nur.games.dev@gmail.com): add lessons with quizzes and study abstracts at /admin
+- Soft page animations; sparks, glow and bounce on correct answers, shake on wrong ones
 - Mobile floating "island" navigation
 - Own SVG sticker set instead of emoji (`src/components/Sticker.tsx`, write `:apple:` in lesson text)
 - Custom SVG logo (no emojis)

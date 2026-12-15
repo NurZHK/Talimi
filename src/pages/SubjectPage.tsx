@@ -5,6 +5,7 @@ import { resources } from '../data/resources'
 import { useProgress } from '../contexts/ProgressContext'
 import { iconMap } from '../components/icons'
 import { useLang } from '../i18n'
+import { useContent } from '../contexts/ContentContext'
 import TalimBot from '../components/TalimBot'
 import Mascot, { MASCOTS } from '../components/Mascot'
 
@@ -13,6 +14,7 @@ export default function SubjectPage() {
   const [params, setParams] = useSearchParams()
   const { ids, scores, profile } = useProgress()
   const { t, loc } = useLang()
+  const { abstracts } = useContent()
   const subject = getSubject(id)
   const grade = (Number(params.get('grade')) || profile.grade || 1) as Grade
 
@@ -29,6 +31,7 @@ export default function SubjectPage() {
   const units = subject.units[grade] || []
   const flat = lessonsFor(subject, grade)
   const nextId = flat.find((l) => l.quiz && !ids.has(l.id))?.id
+  const notes = abstracts.filter((a) => a.subject === subject.id && (subject.gradeless || a.grade === grade))
   const links = resources.filter((r) => r.subjects.includes(subject.id) && grade >= r.from && grade <= r.to)
 
   return (
@@ -67,7 +70,7 @@ export default function SubjectPage() {
                 const LIcon = iconMap[l.icon || 'BookOpen'] || iconMap.BookOpen
                 const done = ids.has(l.id)
                 const prev = flat[flat.indexOf(l) - 1]
-                const open = Boolean(l.quiz) && (!prev || ids.has(prev.id))
+                const open = Boolean(l.quiz) && (l.id.startsWith('c_') || !prev || ids.has(prev.id))
                 const current = l.id === nextId
                 const offset = [0, -44, 0, 44][i % 4]
                 const node = (
@@ -97,6 +100,20 @@ export default function SubjectPage() {
             </section>
           ))}
         </div>
+      )}
+
+      {notes.length > 0 && (
+        <section className="mt-6">
+          <h2 className="text-xl font-bold mb-3">{t('notes_title')}</h2>
+          <div className="space-y-2">
+            {notes.map((n) => (
+              <details key={n.id} className="card p-4 group">
+                <summary className="font-bold cursor-pointer list-none flex justify-between gap-3">{loc(n.title)}<span className="text-talimi-yellow group-open:rotate-45 transition-transform">+</span></summary>
+                <p className="mt-3 text-sm text-talimi-muted whitespace-pre-wrap leading-relaxed">{loc(n.body)}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       )}
 
       {links.length > 0 && (
