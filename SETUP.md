@@ -14,8 +14,8 @@ birthday + grade, and hides private profile columns (email, birthday, grade) fro
 Safe to run more than once.
 
 **Admin mode:** sign up with `nur.games.dev@gmail.com` FIRST, then run `RUN_ME.sql`. It makes that account an admin
-(the database checks this, not just the page). To skip email confirmation turn off
-*Authentication → Providers → Email → Confirm email*.
+(the database checks this, not just the page). Email confirmation is removed by the database itself (`migration_v5.sql` auto-confirms every new account), so students just register.
+Optionally also turn off *Authentication → Providers → Email → Confirm email* so Supabase stops sending the (now pointless) email.
 
 ## 2. Add your anon key to the website
 

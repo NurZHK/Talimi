@@ -4,6 +4,9 @@ import { LangProvider } from './i18n'
 import { ProgressProvider } from './contexts/ProgressContext'
 import { ContentProvider } from './contexts/ContentContext'
 import AdminPage from './pages/AdminPage'
+import ExamPage from './pages/ExamPage'
+import AchievementsPage from './pages/AchievementsPage'
+import { AchievementsProvider } from './contexts/AchievementsContext'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
 import SubjectPage from './pages/SubjectPage'
@@ -25,9 +28,12 @@ function App() {
     <AuthProvider>
       <ProgressProvider>
       <ContentProvider>
+      <AchievementsProvider>
         <div className="min-h-screen flex flex-col">
           <Routes>
             <Route path="/lesson/:subject/:lessonId" element={<LessonPage />} />
+            <Route path="/exam/:subject/:grade" element={<ExamPage />} />
+            <Route path="/quiz/:subject/:grade" element={<ExamPage practice />} />
             <Route path="*" element={
               <>
                 <Navbar />
@@ -39,14 +45,17 @@ function App() {
                     <Route path="/posts" element={<PostsPage />} />
                     <Route path="/leaderboard" element={<Leaderboard />} />
                     <Route path="/play" element={<PlayPage />} />
+                    <Route path="/play/:game" element={<PlayPage />} />
                     <Route path="/auth" element={<AuthPage />} />
                     <Route path="/admin" element={<AdminPage />} />
+                    <Route path="/achievements" element={<AchievementsPage />} />
                   </Routes></Page>
                 </main>
               </>
             } />
           </Routes>
         </div>
+      </AchievementsProvider>
       </ContentProvider>
       </ProgressProvider>
     </AuthProvider>

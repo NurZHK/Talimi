@@ -1,83 +1,56 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Timer } from 'lucide-react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { Calculator, Puzzle, Brain, Crown, Target, Sparkles } from 'lucide-react'
 import TalimBot from '../components/TalimBot'
-import { useLang } from '../i18n'
-import { beep } from '../lib/sound'
+import Mascot from '../components/Mascot'
+import { useLang, Key } from '../i18n'
+import { useStats } from '../lib/stats'
+import QuickMath from './games/QuickMath'
+import Memory from './games/Memory'
+import Blitz from './games/Blitz'
+import ChessPlay from './games/ChessPlay'
+import Puzzles from './games/Puzzles'
 
-const SECONDS = 30
-const BEST_KEY = 'talimi_best_quick'
-const rnd = (n: number) => Math.floor(Math.random() * n)
-
-function makeSum() {
-  const plus = Math.random() < 0.6
-  const a = rnd(15) + 2, b = rnd(a - 1) + 1
-  const text = plus ? `${a} + ${b}` : `${a} − ${b}`
-  const answer = plus ? a + b : a - b
-  const set = new Set<number>([answer])
-  while (set.size < 4) { const v = answer + rnd(7) - 3; if (v >= 0) set.add(v) }
-  return { text, answer, options: [...set].sort(() => Math.random() - 0.5) }
-}
+const GAMES = [
+  { id: 'math', title: 'g_math', desc: 'g_math_d', Icon: Calculator, color: '#F97316', mascot: 'math' as const },
+  { id: 'memory', title: 'g_memory', desc: 'g_memory_d', Icon: Puzzle, color: '#A78BFA', mascot: 'logic' as const },
+  { id: 'blitz', title: 'g_blitz', desc: 'g_blitz_d', Icon: Brain, color: '#34D399', mascot: 'science' as const },
+  { id: 'chess', title: 'g_chess', desc: 'g_chess_d', Icon: Crown, color: '#E2E8F0', mascot: 'chess' as const },
+  { id: 'puzzles', title: 'g_puzzles', desc: 'g_puzzles_d', Icon: Target, color: '#FBBF24', mascot: 'chess' as const },
+]
+const SCREENS: Record<string, () => JSX.Element> = { math: QuickMath, memory: Memory, blitz: Blitz, chess: ChessPlay, puzzles: Puzzles }
 
 export default function PlayPage() {
+  const { game } = useParams()
   const { t } = useLang()
-  const [phase, setPhase] = useState<'idle' | 'run' | 'over'>('idle')
-  const [left, setLeft] = useState(SECONDS)
-  const [score, setScore] = useState(0)
-  const [sum, setSum] = useState(makeSum)
-  const [flash, setFlash] = useState<'ok' | 'bad' | ''>('')
-  const [best, setBest] = useState(() => { try { return Number(localStorage.getItem(BEST_KEY)) || 0 } catch { return 0 } })
-  const scoreRef = useRef(0)
+  const s = useStats()
+  if (game) { const Screen = SCREENS[game]; return Screen ? <Screen /> : <Navigate to="/play" replace /> }
 
-  useEffect(() => {
-    if (phase !== 'run') return
-    const id = setInterval(() => setLeft((l) => l - 1), 1000)
-    return () => clearInterval(id)
-  }, [phase])
-
-  useEffect(() => {
-    if (phase === 'run' && left <= 0) {
-      setPhase('over'); beep('win')
-      if (scoreRef.current > best) { setBest(scoreRef.current); try { localStorage.setItem(BEST_KEY, String(scoreRef.current)) } catch { /* ignore */ } }
-    }
-  }, [left, phase, best])
-
-  const start = () => { scoreRef.current = 0; setScore(0); setLeft(SECONDS); setSum(makeSum()); setFlash(''); setPhase('run') }
-  const answer = useCallback((v: number) => {
-    const good = v === sum.answer
-    if (good) { scoreRef.current += 1; setScore(scoreRef.current) }
-    beep(good ? 'ok' : 'bad'); setFlash(good ? 'ok' : 'bad'); setSum(makeSum())
-    setTimeout(() => setFlash(''), 250)
-  }, [sum])
+  const best: Record<string, string> = { math: s.quickBest ? `${t('best')}: ${s.quickBest}` : '', memory: s.memoryBestMoves ? `${t('best')}: ${s.memoryBestMoves} ${t('moves')}` : '', blitz: s.blitzBest ? `${t('best')}: ${s.blitzBest}` : '', chess: s.chessWins ? `${s.chessWins} ✓` : '', puzzles: s.puzzles ? t('solved_n', { n: s.puzzles }) : '' }
+  const today = GAMES[new Date().getDate() % GAMES.length]
 
   return (
-    <div className="max-w-md mx-auto px-4 py-10 text-center">
-      <TalimBot mood={phase === 'over' ? 'cheer' : flash === 'bad' ? 'sad' : flash === 'ok' ? 'cheer' : 'think'} size={110} float />
-      <h1 className="text-3xl font-extrabold mt-3">{t('play_title')}</h1>
+    <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="card p-5 flex items-center gap-5 mb-6">
+        <TalimBot mood="cheer" size={88} float cap className="flex-none" />
+        <div><h1 className="text-3xl font-extrabold">{t('games_title')}</h1><p className="text-talimi-muted">{t('games_sub')}</p></div>
+      </div>
 
-      {phase === 'idle' && (<>
-        <p className="text-talimi-muted mt-2">{t('play_sub')}</p>
-        {best > 0 && <p className="mt-3 font-bold text-talimi-yellow">{t('play_best')}: {best}</p>}
-        <button className="btn-primary mt-6 text-lg" onClick={start}>{t('play_start')}</button>
-      </>)}
+      <Link to={`/play/${today.id}`} className="card card-hover p-5 mb-6 flex items-center gap-4 !border-talimi-yellow/60 relative overflow-hidden fade-up">
+        <Sparkles className="absolute right-4 top-4 text-talimi-yellow/60" />
+        <Mascot kind={today.mascot} size={72} className="flex-none" />
+        <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-talimi-yellow">{t('game_day')}</p>
+          <p className="text-2xl font-extrabold">{t(today.title as Key)}</p><p className="text-sm text-talimi-muted">{t(today.desc as Key)}</p></div>
+      </Link>
 
-      {phase === 'run' && (<>
-        <div className="flex justify-between mt-5 font-bold">
-          <span className="flex items-center gap-1"><Timer size={18} />{left}s</span>
-          <span>{t('play_score')}: {score}</span>
-        </div>
-        <div className="h-2 rounded-full bg-white/10 mt-2 overflow-hidden"><div className="h-full bg-talimi-yellow transition-all duration-1000 ease-linear" style={{ width: `${(left / SECONDS) * 100}%` }} /></div>
-        <p className={`text-6xl font-display font-extrabold my-8 ${flash === 'ok' ? 'text-green-400' : flash === 'bad' ? 'text-red-400' : ''}`}>{sum.text} = ?</p>
-        <div className="grid grid-cols-2 gap-3">
-          {sum.options.map((o) => <button key={o} onClick={() => answer(o)} className="card text-3xl font-extrabold py-5 hover:bg-white/5 active:scale-95 transition">{o}</button>)}
-        </div>
-      </>)}
-
-      {phase === 'over' && (<>
-        <p className="text-xl font-bold mt-3">{t('play_over')}</p>
-        <p className="text-5xl font-display font-extrabold text-talimi-yellow my-4">{score}</p>
-        <p className="text-talimi-muted">{t('play_best')}: {Math.max(best, score)}</p>
-        <button className="btn-primary mt-6" onClick={start}>{t('play_again')}</button>
-      </>)}
+      <div className="grid sm:grid-cols-2 gap-4">
+        {GAMES.map(({ id, title, desc, Icon, color }, i) => (
+          <Link key={id} to={`/play/${id}`} className="card card-hover p-5 flex items-center gap-4 fade-up" style={{ animationDelay: `${i * 70}ms` }}>
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-none text-talimi-dark" style={{ background: color }}><Icon size={28} /></div>
+            <div className="min-w-0 flex-1"><p className="text-lg font-extrabold">{t(title as Key)}</p><p className="text-sm text-talimi-muted">{t(desc as Key)}</p>
+              {best[id] && <p className="text-xs font-bold text-talimi-yellow mt-1">{best[id]}</p>}</div>
+          </Link>
+        ))}
+      </div>
     </div>
   )
 }

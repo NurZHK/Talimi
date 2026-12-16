@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Flame, Zap, Lock, Gamepad2 } from 'lucide-react'
+import { Flame, Zap, Gamepad2, Award } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { useProgress } from '../contexts/ProgressContext'
 import { subjects, GRADES, Grade, lessonsFor } from '../data/content'
-import { badges, levelOf } from '../data/badges'
+import { levelOf } from '../data/badges'
+import { useAchievements } from '../contexts/AchievementsContext'
+import { TIER_COLOR } from '../data/achievements'
 import { iconMap } from '../components/icons'
 import { useContent } from '../contexts/ContentContext'
 import { useLang } from '../i18n'
@@ -18,6 +20,7 @@ const GOAL = 1 // lessons per day
 export default function Dashboard() {
   const { user } = useAuth()
   const stats = useProgress()
+  const ach = useAchievements()
   const { profile, saveProfile } = stats
   const { t, list, loc } = useLang()
   useContent() // re-render when teacher lessons load
@@ -108,21 +111,17 @@ export default function Dashboard() {
         })}
       </div>
 
-      <h2 className="text-xl font-bold mb-3">{t('badges')}</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
-        {badges.map((b) => {
-          const Icon = iconMap[b.icon]; const got = b.test(stats)
-          return (
-            <div key={b.key} className={`card p-4 text-center ${got ? '' : 'opacity-40'}`}>
-              <div className={`mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-2 ${got ? 'bg-talimi-yellow text-talimi-dark' : 'bg-white/10'}`}>
-                {got ? <Icon size={24} /> : <Lock size={20} />}
-              </div>
-              <p className="text-sm font-bold">{t(b.name)}</p>
-              <p className="text-xs text-talimi-muted">{t(b.hint)}</p>
-            </div>
-          )
-        })}
-      </div>
+      <Link to="/achievements" className="card card-hover p-5 mb-8 block">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <h2 className="text-xl font-bold flex items-center gap-2"><Award size={22} className="text-talimi-yellow" />{t('ach_title')}</h2>
+          <span className="text-sm font-bold text-talimi-muted">{t('ach_sub', { n: ach.unlockedCount, m: ach.total })}</span>
+        </div>
+        <div className="h-2.5 rounded-full bg-white/10 overflow-hidden mb-4"><div className="h-full bg-talimi-yellow transition-all duration-700" style={{ width: `${(ach.unlockedCount / ach.total) * 100}%` }} /></div>
+        <div className="flex gap-2 flex-wrap">
+          {ach.items.filter((i) => i.unlocked).slice(-8).map((i) => { const Icon = iconMap[i.icon] || iconMap.Star; return <span key={i.key} title={loc(i.name)} className="w-11 h-11 rounded-full flex items-center justify-center text-talimi-dark" style={{ background: TIER_COLOR[i.tier] }}><Icon size={22} /></span> })}
+          {ach.unlockedCount === 0 && <p className="text-sm text-talimi-muted">{loc(ach.items[0].desc)}</p>}
+        </div>
+      </Link>
 
       <div className="card p-5 flex items-center gap-4 border-dashed border-talimi-yellow/40">
         <TalimBot mood="think" size={56} className="flex-none" />

@@ -1,6 +1,7 @@
 import { useParams, Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Check, Lock, Clock, Star, ExternalLink } from 'lucide-react'
+import { ChevronLeft, Check, Lock, Clock, Star, ExternalLink, GraduationCap, Shuffle } from 'lucide-react'
 import { getSubject, GRADES, Grade, lessonsFor } from '../data/content'
+import { examKey, EXAM_PASS, questionCount } from '../lib/questions'
 import { resources } from '../data/resources'
 import { useProgress } from '../contexts/ProgressContext'
 import { iconMap } from '../components/icons'
@@ -31,6 +32,10 @@ export default function SubjectPage() {
   const units = subject.units[grade] || []
   const flat = lessonsFor(subject, grade)
   const nextId = flat.find((l) => l.quiz && !ids.has(l.id))?.id
+  const playable = flat.filter((l) => l.quiz?.length)
+  const examOpen = playable.length > 0 && playable.every((l) => ids.has(l.id))
+  const examDone = ids.has(examKey(subject.id, grade))
+  const examN = Math.min(12, questionCount(subject.id, grade))
   const notes = abstracts.filter((a) => a.subject === subject.id && (subject.gradeless || a.grade === grade))
   const links = resources.filter((r) => r.subjects.includes(subject.id) && grade >= r.from && grade <= r.to)
 
@@ -100,6 +105,26 @@ export default function SubjectPage() {
             </section>
           ))}
         </div>
+      )}
+
+      {playable.length > 0 && (
+        <section className="mt-2 grid gap-3">
+          <Link to={`/quiz/${subject.id}/${grade}`} className="card card-hover p-4 flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-talimi-accent/20 text-talimi-bot flex items-center justify-center flex-none"><Shuffle size={24} /></div>
+            <div><p className="font-bold">{t('mixed_quiz')}</p><p className="text-sm text-talimi-muted">{t('mixed_sub')}</p></div>
+          </Link>
+          {examOpen ? (
+            <Link to={`/exam/${subject.id}/${grade}`} className={`card card-hover p-4 flex items-center gap-4 ${examDone ? '!border-green-400' : '!border-talimi-yellow/60'}`}>
+              <div className="w-12 h-12 rounded-2xl bg-talimi-yellow text-talimi-dark flex items-center justify-center flex-none">{examDone ? <Check size={26} strokeWidth={3} /> : <GraduationCap size={26} />}</div>
+              <div><p className="font-bold">{t('exam_title')}{examDone && ` · ${scores[examKey(subject.id, grade)] ?? EXAM_PASS}%`}</p><p className="text-sm text-talimi-muted">{t('exam_info', { n: examN, m: Math.max(2, Math.ceil(examN * 1.5)) })}</p></div>
+            </Link>
+          ) : (
+            <div className="card p-4 flex items-center gap-4 opacity-60" aria-disabled="true">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-none"><Lock size={22} /></div>
+              <div><p className="font-bold">{t('exam_title')}</p><p className="text-sm text-talimi-muted">{t('exam_locked')}</p></div>
+            </div>
+          )}
+        </section>
       )}
 
       {notes.length > 0 && (

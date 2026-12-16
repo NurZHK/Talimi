@@ -4,6 +4,7 @@ import { Heart, Trash2, Send } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import TalimBot from '../components/TalimBot'
+import { bump } from '../lib/stats'
 import { useLang, Key } from '../i18n'
 
 const TAGS = ['Math', 'Science', 'Language', 'ICT', 'Chess', 'Other']
@@ -37,7 +38,7 @@ export default function PostsPage() {
     if (!text || !user) return
     const { error } = await supabase.from('posts').insert({ body: text, tag, user_id: user.id })
     if (error) { setMsg(error.message); return }
-    setBody(''); setMsg(''); load()
+    bump('posts'); setBody(''); setMsg(''); load()
   }
   const like = async (p: any) => {
     if (!user || offline) return

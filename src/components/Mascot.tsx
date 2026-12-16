@@ -1,6 +1,7 @@
 import type { Loc } from '../i18n'
+import type { Subject } from '../data/content'
 
-export type MascotKind = 'math' | 'science' | 'language' | 'ict' | 'chess'
+export type MascotKind = Subject
 type Mood = 'happy' | 'cheer' | 'sad'
 
 export const MASCOTS: Record<MascotKind, { name: string; say: Partial<Loc> }> = {
@@ -8,6 +9,10 @@ export const MASCOTS: Record<MascotKind, { name: string; say: Partial<Loc> }> = 
   science: { name: 'Atomi', say: { en: 'Everything is made of atoms. Let’s explore!', kk: 'Бәрі атомнан тұрады. Бірге зерттейік!', ru: 'Всё состоит из атомов. Давай исследовать!' } },
   language: { name: 'Lexi', say: { en: 'Every new word is a new superpower!', kk: 'Әр жаңа сөз — жаңа қуат!', ru: 'Каждое новое слово — это суперсила!' } },
   ict: { name: 'Bytey', say: { en: 'Ready to think like a computer? Beep!', kk: 'Компьютерше ойлауға дайынсың ба? Бип!', ru: 'Готов мыслить как компьютер? Бип!' } },
+  geography: { name: 'Globi', say: { en: 'The whole world is waiting. Let’s explore!', kk: 'Бүкіл әлем күтіп тұр. Бірге зерттейік!', ru: 'Весь мир ждёт. Давай исследовать!' } },
+  history: { name: 'Chrono', say: { en: 'Every old story explains today. Tick-tock!', kk: 'Әр ескі оқиға бүгінді түсіндіреді. Тық-тық!', ru: 'Каждая старая история объясняет сегодняшний день. Тик-так!' } },
+  kazakh: { name: 'Dombi', say: { en: 'Let’s play the music of our language!', kk: 'Тіліміздің әуенін ойнайық!', ru: 'Давай сыграем музыку нашего языка!' } },
+  logic: { name: 'Puzzy', say: { en: 'Every puzzle has a pattern. Find it!', kk: 'Әр жұмбақтың заңдылығы бар. Тауып көр!', ru: 'У каждой головоломки есть закономерность. Найди её!' } },
   chess: { name: 'Rookie', say: { en: 'Think ahead, then move. Good luck!', kk: 'Алдымен ойла, сосын жүр. Сәт!', ru: 'Сначала подумай, потом ходи. Удачи!' } },
 }
 
@@ -55,6 +60,35 @@ export default function Mascot({ kind, mood = 'happy', size = 96, className = ''
       <rect x="20" y="20" width="80" height="82" rx="18" fill="#22D3EE" /><rect x="30" y="30" width="60" height="62" rx="12" fill={INK} />
       {mood === 'cheer' ? <path d="M40 58q6-9 12 0M68 58q6-9 12 0" stroke="#4ADE80" strokeWidth="4.500" fill="none" strokeLinecap="round" /> : <><rect x="39" y="50" width="12" height="12" rx="3" fill="#4ADE80" /><rect x="69" y="50" width="12" height="12" rx="3" fill="#4ADE80" /></>}
       <path d={mood === 'sad' ? 'M46 82q14-10 28 0' : 'M46 74q14 12 28 0'} stroke="#4ADE80" strokeWidth="4" fill="none" strokeLinecap="round" />
+    </>)
+  } else if (kind === 'geography') {
+    body = (<>
+      <circle cx="60" cy="66" r="40" fill="#38BDF8" /><circle cx="60" cy="66" r="40" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="3" />
+      <path d="M32 54q8-16 24-9 7 7-2 13-11 6-22-4z" fill="#4ADE80" /><path d="M70 70q14-8 21 5-2 15-17 15-9-4-4-20z" fill="#4ADE80" />
+      <ellipse cx="60" cy="32" rx="36" ry="8" fill="#B45309" /><path d="M42 32q0-20 18-20t18 20z" fill="#D97706" /><rect x="42" y="26" width="36" height="5" fill="#78350F" />
+      <Face mood={mood} y={68} />
+    </>)
+  } else if (kind === 'history') {
+    body = (<>
+      <path d="M42 22q18-16 36 0" stroke="#B45309" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <circle cx="60" cy="66" r="42" fill="#FDE68A" stroke="#B45309" strokeWidth="6" />
+      <g stroke="#B45309" strokeWidth="3" strokeLinecap="round">{Array.from({ length: 12 }, (_, i) => { const a = (i * 30 * Math.PI) / 180, x1 = 60 + Math.sin(a) * 31, y1 = 66 - Math.cos(a) * 31, x2 = 60 + Math.sin(a) * 36, y2 = 66 - Math.cos(a) * 36; return <path key={i} d={`M${x1} ${y1}L${x2} ${y2}`} /> })}</g>
+      <path d="M60 66V46M60 66l10 6" stroke="#B45309" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+      <Face mood={mood} y={70} gap={13} />
+    </>)
+  } else if (kind === 'kazakh') {
+    body = (<>
+      <rect x="54" y="8" width="12" height="52" rx="5" fill="#92400E" /><rect x="49" y="2" width="22" height="14" rx="5" fill="#78350F" />
+      <ellipse cx="60" cy="84" rx="36" ry="30" fill="#B45309" /><ellipse cx="60" cy="84" rx="36" ry="30" fill="none" stroke="#FDE68A" strokeOpacity=".4" strokeWidth="3" />
+      <path d="M58 16V70M62 16V70" stroke="#FDE68A" strokeWidth="1.500" />
+      <Face mood={mood} y={80} ink="#FDE68A" />
+    </>)
+  } else if (kind === 'logic') {
+    body = (<>
+      <circle cx="60" cy="28" r="12" fill="#F472B6" /><circle cx="102" cy="70" r="12" fill="#F472B6" />
+      <rect x="24" y="30" width="78" height="78" rx="14" fill="#F472B6" /><rect x="24" y="30" width="78" height="78" rx="14" fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth="3" />
+      <circle cx="24" cy="70" r="12" fill="#0B1220" />
+      <Face mood={mood} y={68} />
     </>)
   } else {
     body = (<>

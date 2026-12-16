@@ -4,11 +4,13 @@ import { scienceUnits } from './science'
 import { ictUnits } from './ict'
 import { languageUnits } from './language'
 import { chessUnits } from './chess'
+import { geographyUnits, historyUnits, kazakhUnits } from './humanities'
+import { logicUnits } from './logic'
 
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
 export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-export type Subject = 'math' | 'science' | 'language' | 'ict' | 'chess'
-export const SUBJECT_IDS: Subject[] = ['math', 'science', 'language', 'ict', 'chess']
+export type Subject = 'math' | 'science' | 'language' | 'ict' | 'chess' | 'geography' | 'history' | 'kazakh' | 'logic'
+export const SUBJECT_IDS: Subject[] = ['math', 'science', 'language', 'ict', 'chess', 'geography', 'history', 'kazakh', 'logic']
 
 type Loc = { en: string; kk: string; ru: string; tr: string }
 
@@ -56,6 +58,10 @@ export const subjects: SubjectContent[] = [
   { id: 'language', name: { en: 'Language', kk: 'Тіл (ағылшын)', ru: 'Язык (английский)', tr: 'Dil (İngilizce)' }, icon: 'Languages', color: '#A78BFA', units: make(languageUnits) },
   { id: 'ict', name: { en: 'ICT', kk: 'Информатика', ru: 'Информатика', tr: 'Bilişim' }, icon: 'Cpu', color: '#22D3EE', units: make(ictUnits) },
   { id: 'chess', name: { en: 'Chess', kk: 'Шахмат', ru: 'Шахматы', tr: 'Satranç' }, icon: 'Crown', color: '#E2E8F0', gradeless: true, units: make(Object.fromEntries(GRADES.map((g) => [g, chessUnits]))) },
+  { id: 'geography', name: { en: 'Geography', kk: 'География', ru: 'География', tr: 'Coğrafya' }, icon: 'Globe', color: '#38BDF8', units: make(geographyUnits) },
+  { id: 'history', name: { en: 'History', kk: 'Тарих', ru: 'История', tr: 'Tarih' }, icon: 'Clock', color: '#D97706', units: make(historyUnits) },
+  { id: 'kazakh', name: { en: 'Kazakh language', kk: 'Қазақ тілі', ru: 'Казахский язык', tr: 'Kazakça' }, icon: 'BookText', color: '#2DD4BF', units: make(kazakhUnits) },
+  { id: 'logic', name: { en: 'Logic', kk: 'Логика', ru: 'Логика', tr: 'Mantık' }, icon: 'Puzzle', color: '#F472B6', units: make(logicUnits) },
 ]
 
 export function getSubject(id?: string) {

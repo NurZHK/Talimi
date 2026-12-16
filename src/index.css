@@ -54,3 +54,6 @@
 .burst-dot { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; animation: burst .65s ease-out forwards; }
 .card, .btn-primary, .btn-secondary { transition-property: transform, box-shadow, background-color, border-color, opacity; transition-duration: .2s; }
 @media (prefers-reduced-motion: reduce) { .page-in, .fade-up, .anim-correct, .anim-wrong, .bot-jump, .bot-shake, .heart-pop, .burst-dot { animation: none !important; } }
+@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -24px) scale(.96) } 12% { opacity: 1; transform: translate(-50%, 0) scale(1) } 88% { opacity: 1; transform: translate(-50%, 0) } 100% { opacity: 0; transform: translate(-50%, -16px) } }
+.toast-in { animation: toastIn 4.5s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: none !important; } }

@@ -2,18 +2,18 @@
 import type { Quiz, Unit } from './content'
 import { lesson, unit, CORE, Tri } from './helpers'
 
-const r = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1))
-const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5)
+export const r = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1))
+export const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5)
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
 
 /** kk / ru override the prompt for words (most math prompts are pure symbols and need none). */
-function build(text: string, answer: string, wrong: string[], kk = text, ru = text): Quiz {
+export function build(text: string, answer: string, wrong: string[], kk = text, ru = text): Quiz {
   const opts = shuffle([answer, ...wrong.filter((w, i) => w !== answer && wrong.indexOf(w) === i).slice(0, 3)])
   const o = { en: opts, kk: opts, ru: opts, tr: opts }
   return { q: { en: text, kk, ru, tr: text }, options: o, answer: opts.indexOf(answer) }
 }
 /** Numeric question with nearby wrong answers. */
-function num(text: string, ans: number, neg = false, kk?: string, ru?: string): Quiz {
+export function num(text: string, ans: number, neg = false, kk?: string, ru?: string): Quiz {
   const c = shuffle([ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10, ans * 2, ans + 5]).filter((x) => x !== ans && (neg || x >= 0))
   return build(text, String(ans), c.map(String), kk, ru)
 }
@@ -74,3 +74,18 @@ export const mathUnits: Record<number, Unit[]> = {
     L('m11-comb', 'Puzzle', ['Combinatorics', 'Комбинаторика', 'Комбинаторика'], ['C(n, k) = n! ÷ (k!(n − k)!). Example: C(5, 2) = 10.', 'C(n, k) = n! ÷ (k!(n − k)!). Мысалы: C(5, 2) = 10.', 'C(n, k) = n! ÷ (k!(n − k)!). Например: C(5, 2) = 10.'], 'C(5, 2) = 10', 70, () => { const n = r(4, 8), k = r(2, 3); const f = (x: number): number => (x <= 1 ? 1 : x * f(x - 1)); return num(`C(${n}, ${k}) = ?`, f(n) / (f(k) * f(n - k))) }),
   ])],
 }
+
+// One extra practice lesson for each grade 3–11.
+const sg = (n: number) => (n < 0 ? `−${-n}` : `${n}`)
+const extra: Record<number, ReturnType<typeof L>> = {
+  3: L('m3-miss', 'Puzzle', ['Missing number', 'Жетпейтін сан', 'Пропущенное число'], ['Find the missing number with the opposite operation: ? + 7 = 15, so ? = 15 − 7 = 8.', 'Кері амалмен жетпейтін санды тап: ? + 7 = 15, демек ? = 15 − 7 = 8.', 'Найди пропущенное число обратным действием: ? + 7 = 15, значит ? = 15 − 7 = 8.'], '? + 7 = 15', 30, () => { const a = r(2, 9), b = r(3, 12); return num(`? + ${a} = ${a + b}`, b) }),
+  4: L('m4-tens', 'Hash', ['Multiply and divide by 10, 100', '10 және 100-ге көбейту және бөлу', 'Умножение и деление на 10 и 100'], ['Multiplying by 10 adds a zero: 34 × 10 = 340. Dividing takes it away.', '10-ға көбейткенде нөл қосылады: 34 × 10 = 340. Бөлгенде нөл алынады.', 'При умножении на 10 справа дописывается ноль: 34 × 10 = 340. При делении — убирается.'], '34 × 10 = 340', 35, () => { const a = r(2, 99), k = [10, 100][r(0, 1)]; return Math.random() < 0.5 ? num(`${a} × ${k} = ?`, a * k) : num(`${a * k} ÷ ${k} = ?`, a) }),
+  5: L('m5-fof', 'Percent', ['Fraction of a number', 'Санның бөлігі', 'Дробь от числа'], ['To find 1/4 of 40, divide 40 by 4: the answer is 10.', '40-тың 1/4 бөлігін табу үшін 40-ты 4-ке бөл: жауабы 10.', 'Чтобы найти 1/4 от 40, раздели 40 на 4: получится 10.'], '1/4 × 40 = 10', 35, () => { const d = [2, 3, 4, 5, 10][r(0, 4)], n = d * r(2, 12); return num(`1/${d} × ${n} = ?`, n / d) }),
+  6: L('m6-mean', 'Sigma', ['Average (mean)', 'Орташа мән', 'Среднее арифметическое'], ['Mean = sum ÷ count. mean(2, 4, 6) = 12 ÷ 3 = 4.', 'Орташа = қосынды ÷ саны. mean(2, 4, 6) = 12 ÷ 3 = 4.', 'Среднее = сумма ÷ количество. mean(2, 4, 6) = 12 ÷ 3 = 4.'], 'mean(2, 4, 6) = 4', 40, () => { const m = r(4, 20); return num(`mean(${m - 2}, ${m - 1}, ${m + 1}, ${m + 2}) = ?`, m) }),
+  7: L('m7-abs', 'Sigma', ['Absolute value', 'Модуль', 'Модуль числа'], ['|x| is the distance from zero, so it is never negative: |−7| = 7.', '|x| — нөлден қашықтық, сондықтан теріс болмайды: |−7| = 7.', '|x| — расстояние до нуля, поэтому оно неотрицательно: |−7| = 7.'], '|−7| = 7', 45, () => { const a = r(-9, 9) || 5, b = r(-9, 9) || 3; return num(`|${sg(a)}| + |${sg(b)}| = ?`, Math.abs(a) + Math.abs(b)) }),
+  8: L('m8-exp', 'Sigma', ['Laws of exponents', 'Дәреже қасиеттері', 'Свойства степеней'], ['Multiplying powers with the same base adds the exponents: 2³ × 2⁴ = 2⁷.', 'Негіздері бірдей дәрежелерді көбейткенде көрсеткіштер қосылады: 2³ × 2⁴ = 2⁷.', 'При умножении степеней с одинаковым основанием показатели складываются: 2³ × 2⁴ = 2⁷.'], '2³ × 2⁴ = 2⁷', 45, () => { const b = r(2, 5), n1 = r(2, 6), n2 = r(2, 6); return num(`${b}^${n1} × ${b}^${n2} = ${b}^?`, n1 + n2) }),
+  9: L('m9-disc', 'Sigma', ['The discriminant', 'Дискриминант', 'Дискриминант'], ['For ax² + bx + c = 0, D = b² − 4ac. D > 0: two roots; D = 0: one; D < 0: none.', 'ax² + bx + c = 0 үшін D = b² − 4ac. D > 0: екі түбір; D = 0: бір; D < 0: түбір жоқ.', 'Для ax² + bx + c = 0: D = b² − 4ac. D > 0 — два корня, D = 0 — один, D < 0 — нет корней.'], 'D = b² − 4ac', 55, () => { const b = r(-8, 8), c = r(-6, 6); return num(`x² ${b < 0 ? '−' : '+'} ${Math.abs(b)}x ${c < 0 ? '−' : '+'} ${Math.abs(c)} = 0.  D = ?`, b * b - 4 * c, true) }),
+  10: L('m10-rad', 'Triangle', ['Degrees and radians', 'Градус және радиан', 'Градусы и радианы'], ['π radians = 180°. So π/2 = 90° and π/3 = 60°.', 'π радиан = 180°. Демек π/2 = 90°, π/3 = 60°.', 'π радиан = 180°. Значит π/2 = 90°, π/3 = 60°.'], 'π = 180°', 60, () => { const n = [2, 3, 4, 6][r(0, 3)]; return num(`π/${n} = ?°`, 180 / n) }),
+  11: L('m11-lim', 'Sigma', ['Limits', 'Шектер', 'Пределы'], ['For smooth functions find a limit by substituting the number: lim x→2 (x²) = 4.', 'Тегіс функцияларда шекті санды қою арқылы табамыз: lim x→2 (x²) = 4.', 'Для гладких функций предел находят подстановкой: lim x→2 (x²) = 4.'], 'lim x→2 (x²) = 4', 70, () => { const a = r(1, 4), k = r(1, 5), c = r(1, 5); return Math.random() < 0.5 ? num(`lim x→${a} (${k}x + ${c}) = ?`, k * a + c) : num(`lim x→${a} (x² + ${c}) = ?`, a * a + c) }),
+}
+for (const g of Object.keys(extra)) mathUnits[Number(g)][0].lessons.push(extra[Number(g)])

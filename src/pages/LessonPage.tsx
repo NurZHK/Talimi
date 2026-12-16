@@ -6,6 +6,7 @@ import { useProgress } from '../contexts/ProgressContext'
 import { useContent } from '../contexts/ContentContext'
 import { useLang } from '../i18n'
 import { beep } from '../lib/sound'
+import { noteLessonTime } from '../lib/stats'
 import TalimBot, { Mood } from '../components/TalimBot'
 import Confetti from '../components/Confetti'
 import Burst from '../components/Burst'
@@ -106,6 +107,7 @@ export default function LessonPage() {
   const finish = async (win: boolean, ok: number) => {
     const xp = win ? Math.max(5, Math.round(lesson.xp * (ok / quiz.length))) : 0
     const earned = win ? await complete(lesson.id, xp, Math.round((ok / quiz.length) * 100)) : 0
+    if (win) noteLessonTime()
     beep(win ? 'win' : 'bad')
     setResult({ win, xp: earned })
   }

@@ -21,6 +21,11 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 - Interactive chess board that shows how each piece moves
 - Student profile: birthday + grade (private), grade-based dashboard, birthday greeting
 - Curated learning resources per subject and grade (`src/data/resources.ts`)
+- 9 subjects, each with its own mascot: Math, Science, Language, ICT, Chess, Geography, History, Kazakh language, Logic (170 lessons, 574 questions)
+- Final exam for every subject and grade (timed, 70% to pass) + mixed practice quiz with instant feedback
+- Game zone: Quick Math, Memory Match, Quiz Blitz, real Chess vs Computer (chess.js + own engine in a Web Worker), Chess Puzzles
+- 36 achievements in 7 categories with tiers, progress bars and an unlock pop-up
+- Register and go: no email confirmation (auto-confirm trigger in supabase/migration_v5.sql)
 - Admin mode (only nur.games.dev@gmail.com): add lessons with quizzes and study abstracts at /admin
 - Soft page animations; sparks, glow and bounce on correct answers, shake on wrong ones
 - Mobile floating "island" navigation
