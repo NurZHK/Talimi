@@ -11,7 +11,7 @@
 In the same SQL Editor, run everything from `supabase/RUN_ME.sql`.
 It adds posts, likes, lesson progress, the `complete_lesson()` function, the student's
 birthday + grade, and hides private profile columns (email, birthday, grade) from other users.
-Safe to run more than once.
+Safe to run more than once. (The live project already has all of it applied.)
 
 **Admin mode:** sign up with `nur.games.dev@gmail.com` FIRST, then run `RUN_ME.sql`. It makes that account an admin
 (the database checks this, not just the page). Email confirmation is removed by the database itself (`migration_v5.sql` auto-confirms every new account), so students just register.
