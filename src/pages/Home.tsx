@@ -63,7 +63,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/5 py-8 text-center text-sm text-talimi-muted">{t('made_by')} · Talimi</footer>
+      <footer className="border-t border-white/5 py-8 text-center text-sm text-talimi-muted">{t('made_by')} · Talimi · <Link to="/team" className="underline hover:text-white">{t('team_title')}</Link></footer>
     </div>
   )
 }

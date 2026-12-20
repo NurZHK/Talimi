@@ -6,6 +6,7 @@ import { ContentProvider } from './contexts/ContentContext'
 import AdminPage from './pages/AdminPage'
 import ExamPage from './pages/ExamPage'
 import AchievementsPage from './pages/AchievementsPage'
+import TeamPage from './pages/TeamPage'
 import { AchievementsProvider } from './contexts/AchievementsContext'
 import Home from './pages/Home'
 import Dashboard from './pages/Dashboard'
@@ -49,6 +50,7 @@ function App() {
                     <Route path="/auth" element={<AuthPage />} />
                     <Route path="/admin" element={<AdminPage />} />
                     <Route path="/achievements" element={<AchievementsPage />} />
+                    <Route path="/team" element={<TeamPage />} />
                   </Routes></Page>
                 </main>
               </>

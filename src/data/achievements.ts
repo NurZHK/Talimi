@@ -8,7 +8,7 @@ export const TIER_COLOR: Record<Tier, string> = { bronze: '#CD7F32', silver: '#C
 /** Everything an achievement can be measured from. */
 export interface AchCtx {
   xp: number; streak: number; lessons: number; subjects: number; perfect: number
-  exams: number; examPerfect: number; birthdayToday: boolean; profileSet: boolean; stats: GameStats
+  exams: number; examPerfect: number; chessPeak: number; birthdayToday: boolean; profileSet: boolean; stats: GameStats
 }
 type L3 = { en: string; kk: string; ru: string }
 export interface Ach { key: string; cat: Cat; tier: Tier; icon: string; target: number; name: L3; desc: L3; value: (c: AchCtx) => number }
@@ -49,7 +49,9 @@ export const achievements: Ach[] = [
   A('g3', 'game', 'bronze', 'Puzzle', 1, ['Sharp memory', 'Өткір ес', 'Острая память'], ['Win Memory Match', 'Жад ойынында жеңіс', 'Выиграй в «Память»'], (c) => c.stats.memoryWins),
   A('g4', 'game', 'silver', 'Brain', 15, ['Blitz brain', 'Блиц ми', 'Блиц-мозг'], ['Score 15 in Quiz Blitz', 'Quiz Blitz-те 15 ұпай жина', 'Набери 15 в «Блиц-викторине»'], (c) => c.stats.blitzBest),
   A('g5', 'game', 'silver', 'Crown', 1, ['First checkmate', 'Алғашқы мат', 'Первый мат'], ['Beat the computer at chess', 'Шахматта компьютерді жең', 'Обыграй компьютер в шахматы'], (c) => c.stats.chessWins),
-  A('g6', 'game', 'gold', 'Swords', 1, ['Future grandmaster', 'Болашақ гроссмейстер', 'Будущий гроссмейстер'], ['Beat the computer on Hard', 'Компьютерді «Қиын» деңгейде жең', 'Обыграй компьютер на «Сложно»'], (c) => c.stats.chessHardWins),
+  A('g6', 'game', 'gold', 'Swords', 1, ['Future grandmaster', 'Болашақ гроссмейстер', 'Будущий гроссмейстер'], ['Beat Khan, the strongest bot', 'Ең күшті бот Ханды жең', 'Обыграй сильнейшего бота — Хана'], (c) => c.stats.chessHardWins),
+  A('g9', 'game', 'bronze', 'Crown', 1000, ['Club player', 'Клуб ойыншысы', 'Игрок клуба'], ['Reach a chess rating of 1000', 'Шахмат рейтингі 1000-ға жетсін', 'Достигни шахматного рейтинга 1000'], (c) => c.chessPeak),
+  A('g10', 'game', 'gold', 'Crown', 1400, ['Tournament player', 'Турнир ойыншысы', 'Турнирный игрок'], ['Reach a chess rating of 1400', 'Шахмат рейтингі 1400-ге жетсін', 'Достигни шахматного рейтинга 1400'], (c) => c.chessPeak),
   A('g7', 'game', 'silver', 'Target', 5, ['Puzzle solver', 'Жұмбақ шешуші', 'Решатель задач'], ['Solve 5 chess puzzles', '5 шахмат есебін шеш', 'Реши 5 шахматных задач'], (c) => c.stats.puzzles),
   A('g8', 'game', 'diamond', 'Sparkles', 25, ['Tactics wizard', 'Тактика сиқыршысы', 'Тактический волшебник'], ['Solve 25 chess puzzles', '25 шахмат есебін шеш', 'Реши 25 шахматных задач'], (c) => c.stats.puzzles),
 

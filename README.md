@@ -23,6 +23,9 @@ Primary language: **Kazakh**. Also supports Russian, English and Turkish.
 - Curated learning resources per subject and grade (`src/data/resources.ts`)
 - 9 subjects, each with its own mascot: Math, Science, Language, ICT, Chess, Geography, History, Kazakh language, Logic (170 lessons, 574 questions)
 - Final exam for every subject and grade (timed, 70% to pass) + mixed practice quiz with instant feedback
+- Chess with 6 bot characters (Pip 500 → Khan 2000), your own Elo rating (rated + practice), animated pieces, promotion, chess leaderboard
+- Hand-illustrated mascot cast (TalimBot + 9 subject mascots + 5 chess-piece bots), see /team
+- Post composer: topics for every subject, sticker picker, instant posting
 - Game zone: Quick Math, Memory Match, Quiz Blitz, real Chess vs Computer (chess.js + own engine in a Web Worker), Chess Puzzles
 - 36 achievements in 7 categories with tiers, progress bars and an unlock pop-up
 - Register and go: no email confirmation (auto-confirm trigger in supabase/migration_v5.sql)

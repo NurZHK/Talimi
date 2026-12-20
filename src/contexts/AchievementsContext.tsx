@@ -6,6 +6,7 @@ import { subjects } from '../data/content'
 import { achievements, Ach, TIER_COLOR } from '../data/achievements'
 import { isBirthdayToday } from '../components/ProfileFields'
 import { useStats, noteLang } from '../lib/stats'
+import { useChess } from '../lib/elo'
 import { iconMap } from '../components/icons'
 import { beep } from '../lib/sound'
 import Burst from '../components/Burst'
@@ -21,6 +22,7 @@ const writeSeen = (k: string[]) => { try { localStorage.setItem(SEEN_KEY, JSON.s
 export function AchievementsProvider({ children }: { children: ReactNode }) {
   const progress = useProgress()
   const stats = useStats()
+  const chess = useChess()
   const { lang, loc, t } = useLang()
   const { version } = useContent()
   const [queue, setQueue] = useState<AchState[]>([])
@@ -39,11 +41,11 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       subjects: new Set(done.map((id) => subjectOf.get(id)).filter(Boolean)).size,
       perfect: done.filter((id) => (progress.scores[id] ?? 0) >= 100).length,
       exams: exams.length, examPerfect: exams.filter((id) => (progress.scores[id] ?? 0) >= 100).length,
-      birthdayToday: isBirthdayToday(progress.profile.birth), profileSet: Boolean(progress.profile.grade), stats,
+      birthdayToday: isBirthdayToday(progress.profile.birth), profileSet: Boolean(progress.profile.grade), stats, chessPeak: chess.games > 0 ? chess.peak : 0,
     }
     // Once unlocked, an achievement stays unlocked (even a birthday one, or after a streak breaks).
     return achievements.map((a) => { const current = a.value(ctx); return { ...a, current, unlocked: current >= a.target || known.current.has(a.key) } })
-  }, [progress.ids, progress.xp, progress.streak, progress.scores, progress.profile, stats, version])
+  }, [progress.ids, progress.xp, progress.streak, progress.scores, progress.profile, stats, chess.peak, chess.games, version])
 
   useEffect(() => {
     if (progress.loading) return
